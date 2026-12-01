@@ -36,12 +36,12 @@ echo "ASTRALE_ADMIN_SENHA=…" > .env
 docker compose up -d --build        # escuta em 127.0.0.1:8300
 ```
 
-Variáveis: `ASTRALE_ADMIN_USUARIO` (padrão `admin`), `ASTRALE_ADMIN_SENHA`, `ASTRALE_ENDERECO` (o endereço público, para o sitemap), `ASTRALE_ESCUTA`, `ASTRALE_MEMORIA` (padrão `768m`).
+Variáveis: `ASTRALE_ADMIN_USUARIO` (padrão `admin`), `ASTRALE_ADMIN_SENHA`, `ASTRALE_ENDERECO` (o endereço público, para o sitemap), `ASTRALE_REPOSITORIO` (onde o código está publicado, para o link do rodapé; sem ele, o link vai para `/codigo-fonte`), `ASTRALE_ESCUTA`, `ASTRALE_MEMORIA` (padrão `768m`).
 
 Desenvolvimento: compile a Swiss Ephemeris (`make libswe.so` no repositório oficial) e aponte `ASTRALE_SWISSEPH`, `ASTRALE_EFEMERIDES` e `ASTRALE_GEONAMES`; os testes recebem `-Dastrale.swisseph.biblioteca=… -Dastrale.swisseph.efemerides=…`.
 
 ## Licença
 
-GNU Affero General Public License, versão 3 (arquivo `LICENSE`). Quem usa o serviço pela rede baixa o código-fonte em `/codigo-fonte`.
+GNU Affero General Public License, versão 3 (arquivo `LICENSE`). Quem usa o serviço pela rede baixa o código-fonte em `/codigo-fonte` (o pacote da versão que está rodando), e o rodapé aponta para o repositório quando `ASTRALE_REPOSITORIO` está definido. O daqui: https://github.com/someoneinluxembourg/lumiere-astrale
 
 A Swiss Ephemeris é usada sob a AGPL; as letras (Marcellus, Source Sans 3, Noto Sans Symbols) sob a SIL Open Font License, cujos textos acompanham as fontes.

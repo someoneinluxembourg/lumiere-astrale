@@ -10,6 +10,7 @@ services:
       ASTRALE_ADMIN_USUARIO: ${ASTRALE_ADMIN_USUARIO:-admin}
       ASTRALE_ADMIN_SENHA: ${ASTRALE_ADMIN_SENHA:?defina ASTRALE_ADMIN_SENHA no .env}
       ASTRALE_ENDERECO: ${ASTRALE_ENDERECO:-}
+      ASTRALE_REPOSITORIO: ${ASTRALE_REPOSITORIO:-}
     volumes:
       - dados:/dados
     ports:

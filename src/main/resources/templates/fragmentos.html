@@ -54,7 +54,7 @@
         <span th:if="${#strings.isEmpty(link)}" th:text="${txt.texto('site.rodape.texto')}"></span>
       </p>
       <div class="creditos">
-        <a href="/codigo-fonte">Código-fonte (AGPL)</a>
+        <a th:href="${codigoFonte}" href="/codigo-fonte" rel="noopener">Código-fonte (AGPL)</a>
         <span>Cálculos: Swiss Ephemeris</span>
         <span>Cidades: <a href="https://www.geonames.org" rel="noopener">GeoNames</a> (CC BY 4.0)</span>
       </div>

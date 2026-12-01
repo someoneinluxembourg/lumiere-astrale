@@ -72,6 +72,8 @@ class SiteTest {
     void aPaginaInicialEOFormulario() throws Exception {
         mvc.perform(get("/")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Faça o seu mapa")))
+                // sem repositorio configurado, o rodape aponta para o pacote desta versao
+                .andExpect(content().string(containsString("href=\"/codigo-fonte\"")))
                 .andExpect(header().string("Content-Security-Policy", containsString("default-src 'self'")));
     }
 
