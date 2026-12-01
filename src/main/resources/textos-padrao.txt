@@ -35,7 +35,7 @@ Um mapa é um ponto de partida. Numa consulta, a leitura considera o mapa inteir
 @ site.mapa.convite.botao | Site | Mapa: convite, botão | curto
 Agendar uma consulta
 @ site.mapa.convite.link | Site | Mapa: convite, endereço do botão | curto
-https://lumieredelaliberte.org
+https://lumieredelaliberte.org/contato
 @ site.sobre.titulo | Site | Sobre: título | curto
 Sobre o Lumière Astrale
 @ site.sobre.texto | Site | Sobre: texto | longo
