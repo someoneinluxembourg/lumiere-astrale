@@ -4,6 +4,8 @@ services:
     image: lumiere-astrale:atual
     build: .
     restart: unless-stopped
+    # A JVM usa 70% disto; sem limite ela mediria pela memoria da maquina inteira.
+    mem_limit: ${ASTRALE_MEMORIA:-768m}
     environment:
       ASTRALE_ADMIN_USUARIO: ${ASTRALE_ADMIN_USUARIO:-admin}
       ASTRALE_ADMIN_SENHA: ${ASTRALE_ADMIN_SENHA:?defina ASTRALE_ADMIN_SENHA no .env}

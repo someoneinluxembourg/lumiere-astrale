@@ -36,7 +36,7 @@ echo "ASTRALE_ADMIN_SENHA=…" > .env
 docker compose up -d --build        # escuta em 127.0.0.1:8300
 ```
 
-Variáveis: `ASTRALE_ADMIN_USUARIO` (padrão `admin`), `ASTRALE_ADMIN_SENHA`, `ASTRALE_ENDERECO` (o endereço público, para o sitemap), `ASTRALE_ESCUTA`.
+Variáveis: `ASTRALE_ADMIN_USUARIO` (padrão `admin`), `ASTRALE_ADMIN_SENHA`, `ASTRALE_ENDERECO` (o endereço público, para o sitemap), `ASTRALE_ESCUTA`, `ASTRALE_MEMORIA` (padrão `768m`).
 
 Desenvolvimento: compile a Swiss Ephemeris (`make libswe.so` no repositório oficial) e aponte `ASTRALE_SWISSEPH`, `ASTRALE_EFEMERIDES` e `ASTRALE_GEONAMES`; os testes recebem `-Dastrale.swisseph.biblioteca=… -Dastrale.swisseph.efemerides=…`.
 
