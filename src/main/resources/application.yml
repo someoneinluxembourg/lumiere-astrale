@@ -40,6 +40,7 @@ astrale:
   codigo-fonte: ${ASTRALE_CODIGO_FONTE:/opt/astrale/lumiere-astrale-fonte.tar.gz}
   endereco: ${ASTRALE_ENDERECO:}
   repositorio: ${ASTRALE_REPOSITORIO:}
+  copias: ${ASTRALE_COPIAS:}
   admin:
     usuario: ${ASTRALE_ADMIN_USUARIO:admin}
     senha: ${ASTRALE_ADMIN_SENHA:}

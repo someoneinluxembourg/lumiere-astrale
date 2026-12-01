@@ -16,6 +16,7 @@ import java.nio.file.Path;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.lumiere.astrale.copias.Copias;
 import org.lumiere.astrale.textos.Textos;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -51,6 +52,7 @@ class SiteTest {
         r.add("astrale.efemerides", () -> System.getProperty("astrale.swisseph.efemerides", "/opt/lumiere-astrale/.local/swisseph/ephe"));
         r.add("astrale.geonames", () -> "/nao/existe");
         r.add("astrale.admin.senha", () -> "senha-de-teste");
+        r.add("astrale.copias", () -> banco.resolveSibling(banco.getFileName() + "-copias").toString());
     }
 
     @Autowired
@@ -61,6 +63,8 @@ class SiteTest {
     Textos textos;
     @Autowired
     ChavesDeApi chaves;
+    @Autowired
+    Copias copias;
 
     @BeforeEach
     void umaCidade() {
@@ -173,5 +177,20 @@ class SiteTest {
     void semCsrfAEdicaoRecusa() throws Exception {
         mvc.perform(post("/admin/textos/site.inicio.subtitulo").with(user("admin").roles("ADMIN")).param("conteudo", "x"))
                 .andExpect(status().isForbidden());
+    }
+
+    @Test
+    void aCopiaLevaOsTextosEAsChaves() throws Exception {
+        textos.salvar("site.inicio.titulo", "Titulo da copia");
+        chaves.criar("Copia");
+        Path copia = copias.copiar();
+        try (var c = java.sql.DriverManager.getConnection("jdbc:sqlite:" + copia);
+             var rs = c.createStatement().executeQuery(
+                     "select (select count(*) from texto where conteudo = 'Titulo da copia'), (select count(*) from chave_de_api)")) {
+            rs.next();
+            org.junit.jupiter.api.Assertions.assertEquals(1, rs.getInt(1));
+            org.junit.jupiter.api.Assertions.assertTrue(rs.getInt(2) >= 1);
+        }
+        textos.restaurar("site.inicio.titulo");
     }
 }

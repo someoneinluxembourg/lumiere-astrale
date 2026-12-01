@@ -36,9 +36,19 @@ echo "ASTRALE_ADMIN_SENHA=…" > .env
 docker compose up -d --build        # escuta em 127.0.0.1:8300
 ```
 
-Variáveis: `ASTRALE_ADMIN_USUARIO` (padrão `admin`), `ASTRALE_ADMIN_SENHA`, `ASTRALE_ENDERECO` (o endereço público, para o sitemap), `ASTRALE_REPOSITORIO` (onde o código está publicado, para o link do rodapé; sem ele, o link vai para `/codigo-fonte`), `ASTRALE_ESCUTA`, `ASTRALE_MEMORIA` (padrão `768m`).
+Variáveis: `ASTRALE_ADMIN_USUARIO` (padrão `admin`), `ASTRALE_ADMIN_SENHA`, `ASTRALE_ENDERECO` (o endereço público, para o sitemap), `ASTRALE_REPOSITORIO` (onde o código está publicado, para o link do rodapé; sem ele, o link vai para `/codigo-fonte`), `ASTRALE_ESCUTA`, `ASTRALE_MEMORIA` (padrão `768m`), `ASTRALE_COPIAS` (pasta das cópias diárias).
 
 Desenvolvimento: compile a Swiss Ephemeris (`make libswe.so` no repositório oficial) e aponte `ASTRALE_SWISSEPH`, `ASTRALE_EFEMERIDES` e `ASTRALE_GEONAMES`; os testes recebem `-Dastrale.swisseph.biblioteca=… -Dastrale.swisseph.efemerides=…`.
+
+## Cópias
+
+Todo dia às 3h30 (UTC), os textos editados e as chaves da API vão para `ASTRALE_COPIAS` (na imagem, `/dados/copias`), um arquivo por dia, `astrale-AAAA-MM-DD.db`, guardando os últimos 30. As cidades ficam de fora: voltam do GeoNames. Para restaurar, com o serviço parado:
+
+```
+sqlite3 astrale.db "attach 'copias/astrale-AAAA-MM-DD.db' as c;
+  insert or replace into texto select * from c.texto;
+  insert or replace into chave_de_api select * from c.chave_de_api;"
+```
 
 ## Licença
 

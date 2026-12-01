@@ -11,11 +11,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param codigoFonte arquivo .tar.gz com o codigo deste servico, servido em /codigo-fonte
  * @param endereco    endereco publico do site, para os links canonicos (sem barra no fim)
  * @param repositorio onde o codigo-fonte e' publicado (o link do rodape); vazio, o rodape aponta para /codigo-fonte
+ * @param copias      pasta da copia diaria dos textos editados e das chaves (vazia: sem copia)
  * @param admin       quem edita os textos
  */
 @ConfigurationProperties("astrale")
 public record Configuracao(String biblioteca, String efemerides, String geonames, String codigoFonte, String endereco,
-                           String repositorio, Admin admin) {
+                           String repositorio, String copias, Admin admin) {
 
     public record Admin(String usuario, String senha) {
     }

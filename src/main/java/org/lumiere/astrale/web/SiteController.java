@@ -158,7 +158,7 @@ public class SiteController {
         String base = config.endereco() == null ? "" : config.endereco();
         StringBuilder s = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
                 + "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
-        for (String c : List.of("/", "/sobre", "/api")) {
+        for (String c : List.of("/", "/sobre")) {
             s.append("  <url><loc>").append(base).append(c).append("</loc></url>\n");
         }
         return s.append("</urlset>\n").toString();

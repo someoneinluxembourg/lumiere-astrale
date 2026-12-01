@@ -38,7 +38,7 @@ COPY --from=swisseph /out /opt/astrale/swisseph
 COPY --from=geonames /out /opt/astrale/geonames
 COPY --from=programa /app/target/lumiere-astrale.jar /opt/astrale/lumiere-astrale.jar
 COPY --from=programa /app/lumiere-astrale-fonte.tar.gz /opt/astrale/lumiere-astrale-fonte.tar.gz
-ENV ASTRALE_BANCO=/dados/astrale.db
+ENV ASTRALE_BANCO=/dados/astrale.db ASTRALE_COPIAS=/dados/copias
 USER astrale
 EXPOSE 8300
 VOLUME /dados
