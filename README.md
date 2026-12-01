@@ -42,7 +42,7 @@ Desenvolvimento: compile a Swiss Ephemeris (`make libswe.so` no repositório ofi
 
 ## Cópias
 
-Todo dia às 3h30 (UTC), os textos editados e as chaves da API vão para `ASTRALE_COPIAS` (na imagem, `/dados/copias`), um arquivo por dia, `astrale-AAAA-MM-DD.db`, guardando os últimos 30. As cidades ficam de fora: voltam do GeoNames. Para restaurar, com o serviço parado:
+Todo dia às 3h30 (UTC) e a cada subida, os textos editados e as chaves da API vão para `ASTRALE_COPIAS` (na imagem, `/dados/copias`), um arquivo por dia, `astrale-AAAA-MM-DD.db`, guardando os últimos 30. As cidades ficam de fora: voltam do GeoNames. Para restaurar, com o serviço parado:
 
 ```
 sqlite3 astrale.db "attach 'copias/astrale-AAAA-MM-DD.db' as c;

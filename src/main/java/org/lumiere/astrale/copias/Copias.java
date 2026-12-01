@@ -16,6 +16,8 @@ import javax.sql.DataSource;
 import org.lumiere.astrale.Configuracao;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -40,6 +42,8 @@ public class Copias {
         this.config = config;
     }
 
+    /** Tambem a cada subida: depois de uma atualizacao, a copia do dia ja' sai da versao nova. */
+    @EventListener(ApplicationReadyEvent.class)
     @Scheduled(cron = "0 30 3 * * *", zone = "UTC")
     void todoDia() {
         if (config.copias() == null || config.copias().isBlank()) {
