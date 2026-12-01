@@ -1,0 +1,175 @@
+package org.lumiere.astrale.web;
+
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.lumiere.astrale.textos.Textos;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+class SiteTest {
+
+    static Path banco;
+
+    @BeforeAll
+    static void temABiblioteca() {
+        assumeTrue(Files.exists(Path.of(lib())), "sem a libswe.so");
+    }
+
+    static String lib() {
+        return System.getProperty("astrale.swisseph.biblioteca", "/opt/lumiere-astrale/.local/swisseph/libswe.so");
+    }
+
+    @DynamicPropertySource
+    static void propriedades(DynamicPropertyRegistry r) throws Exception {
+        banco = Files.createTempFile("astrale-teste", ".db");
+        r.add("spring.datasource.url", () -> "jdbc:sqlite:" + banco);
+        r.add("astrale.biblioteca", SiteTest::lib);
+        r.add("astrale.efemerides", () -> System.getProperty("astrale.swisseph.efemerides", "/opt/lumiere-astrale/.local/swisseph/ephe"));
+        r.add("astrale.geonames", () -> "/nao/existe");
+        r.add("astrale.admin.senha", () -> "senha-de-teste");
+    }
+
+    @Autowired
+    MockMvc mvc;
+    @Autowired
+    JdbcClient jdbc;
+    @Autowired
+    Textos textos;
+    @Autowired
+    ChavesDeApi chaves;
+
+    @BeforeEach
+    void umaCidade() {
+        jdbc.sql("insert or ignore into cidade values (3390760, 'Recife', 'Pernambuco', 'BR', -8.05389, -34.88111, 'America/Recife', 1653461)").update();
+        jdbc.sql("insert or ignore into nome_de_cidade values ('recife', 'Recife', 3390760)").update();
+    }
+
+    @Test
+    void aPaginaInicialEOFormulario() throws Exception {
+        mvc.perform(get("/")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Faça o seu mapa")))
+                .andExpect(header().string("Content-Security-Policy", containsString("default-src 'self'")));
+    }
+
+    @Test
+    void oMapaPeloSite() throws Exception {
+        mvc.perform(post("/mapa").param("nome", "Ana").param("data", "1987-03-14").param("hora", "14:30")
+                        .param("cidadeId", "3390760"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("<svg")))
+                .andExpect(content().string(containsString("Sol em Peixes")))
+                .andExpect(content().string(containsString("America/Recife (UTC−03:00)")))
+                .andExpect(content().string(containsString("noindex")));
+    }
+
+    @Test
+    void semCidadeVoltaComOErro() throws Exception {
+        mvc.perform(post("/mapa").param("data", "1987-03-14").param("hora", "14:30"))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(content().string(containsString("Escolha a cidade")));
+    }
+
+    @Test
+    void aBuscaDeCidades() throws Exception {
+        mvc.perform(get("/cidades").param("q", "Réci"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(3390760))
+                .andExpect(jsonPath("$[0].rotulo").value("Recife, Pernambuco, Brasil"));
+    }
+
+    @Test
+    void aApiPedeChave() throws Exception {
+        mvc.perform(post("/api/v1/mapa").contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/v1/mapa").header("Authorization", "Bearer la_falsa").contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void aApiComChave() throws Exception {
+        String chave = chaves.criar("Teste");
+        mvc.perform(post("/api/v1/mapa").header("Authorization", "Bearer " + chave).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"data\":\"1987-03-14\",\"hora\":\"14:30\",\"cidadeId\":3390760,\"textos\":true}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.corpos[0].chave").value("sol"))
+                .andExpect(jsonPath("$.corpos[0].signo.chave").value("peixes"))
+                .andExpect(jsonPath("$.momento.deslocamento").value("-03:00"))
+                .andExpect(jsonPath("$.casas.cuspides.length()").value(12))
+                .andExpect(jsonPath("$.corpos[0].interpretacaoHtml").exists());
+        mvc.perform(post("/api/v1/mapa.svg").header("X-Api-Key", chave).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"data\":\"1987-03-14\",\"latitude\":49.61,\"longitude\":6.13,\"fuso\":\"Europe/Luxembourg\",\"semHora\":true}"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("<svg")));
+        mvc.perform(post("/api/v1/mapa").header("X-Api-Key", chave).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"data\":\"1987-03-14\"}"))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.campo").value("hora"));
+    }
+
+    @Test
+    void aChaveRevogadaParaDeValer() throws Exception {
+        String chave = chaves.criar("Revogar");
+        long id = chaves.todas().stream().filter(c -> c.nome().equals("Revogar")).findFirst().orElseThrow().id();
+        chaves.revogar(id);
+        mvc.perform(get("/api/v1/cidades").param("q", "rec").header("X-Api-Key", chave)).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void aEdicaoPedeLogin() throws Exception {
+        mvc.perform(get("/admin")).andExpect(status().is3xxRedirection());
+        mvc.perform(get("/admin").with(user("admin").roles("ADMIN"))).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Planeta no signo")));
+    }
+
+    @Test
+    void oTextoEditadoApareceNoSiteERestaurarVolta() throws Exception {
+        mvc.perform(post("/admin/textos/site.inicio.subtitulo").with(user("admin").roles("ADMIN")).with(csrf())
+                        .param("conteudo", "Um céu **só seu**."))
+                .andExpect(status().is3xxRedirection());
+        mvc.perform(get("/")).andExpect(content().string(containsString("Um céu <strong>só seu</strong>.")));
+        mvc.perform(post("/admin/textos/site.inicio.subtitulo/restaurar").with(user("admin").roles("ADMIN")).with(csrf()))
+                .andExpect(status().is3xxRedirection());
+        mvc.perform(get("/")).andExpect(content().string(not(containsString("só seu"))));
+    }
+
+    @Test
+    void aCombinacaoEscritaValeNoLugarDaFraseMontada() throws Exception {
+        textos.salvar("combinacao.sol.signo.peixes", "Texto próprio do Sol em Peixes.");
+        try {
+            mvc.perform(post("/mapa").param("data", "1987-03-14").param("hora", "14:30").param("cidadeId", "3390760"))
+                    .andExpect(content().string(containsString("Texto próprio do Sol em Peixes.")));
+        } finally {
+            textos.restaurar("combinacao.sol.signo.peixes");
+        }
+    }
+
+    @Test
+    void semCsrfAEdicaoRecusa() throws Exception {
+        mvc.perform(post("/admin/textos/site.inicio.subtitulo").with(user("admin").roles("ADMIN")).param("conteudo", "x"))
+                .andExpect(status().isForbidden());
+    }
+}

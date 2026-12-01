@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="cabeca(titulo, descricao, indexar)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${titulo}">Lumière Astrale</title>
+  <meta name="description" th:if="${descricao}" th:content="${descricao}">
+  <meta name="robots" th:content="${indexar} ? 'index, follow' : 'noindex, nofollow'">
+  <meta name="theme-color" content="#3b0606">
+  <meta property="og:site_name" content="Lumière Astrale">
+  <meta property="og:title" th:content="${titulo}">
+  <meta property="og:description" th:if="${descricao}" th:content="${descricao}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fontes/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/astrale.css">
+</head>
+
+<body>
+
+  <!-- A estrela de oito pontas do emblema, desenhada uma vez e usada em toda a pagina. -->
+  <svg th:fragment="estrela" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="estrela" viewBox="0 0 100 100">
+      <polygon fill="currentColor"
+        points="50.00,0.00 54.21,39.84 71.92,28.08 60.16,45.79 100.00,50.00 60.16,54.21 71.92,71.92 54.21,60.16 50.00,100.00 45.79,60.16 28.08,71.92 39.84,54.21 0.00,50.00 39.84,45.79 28.08,28.08 45.79,39.84" />
+    </symbol>
+    <symbol id="cadeado" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3" />
+    </symbol>
+  </svg>
+
+  <header th:fragment="cabecalho(pagina)" class="cabecalho veludo">
+    <div class="miolo">
+      <a href="/" class="marca">
+        <svg aria-hidden="true"><use href="#estrela" /></svg>
+        <span class="titulo">Lumière Astrale</span>
+      </a>
+      <nav class="navegacao" aria-label="Principal">
+        <a href="/" th:attr="aria-current=${pagina == 'inicio'} ? 'page' : null">Mapa</a>
+        <a href="/sobre" th:attr="aria-current=${pagina == 'sobre'} ? 'page' : null">Sobre</a>
+        <a href="/api" th:attr="aria-current=${pagina == 'api'} ? 'page' : null">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <footer th:fragment="rodape" class="rodape veludo">
+    <div class="miolo">
+      <svg aria-hidden="true"><use href="#estrela" /></svg>
+      <p class="titulo">Lumière Astrale</p>
+      <p th:with="link=${txt.texto('site.rodape.link')}">
+        <a th:if="${!#strings.isEmpty(link)}" th:href="${link}" rel="noopener"
+          th:text="${txt.texto('site.rodape.texto')}">Um projeto da Lumière de la Liberté</a>
+        <span th:if="${#strings.isEmpty(link)}" th:text="${txt.texto('site.rodape.texto')}"></span>
+      </p>
+      <div class="creditos">
+        <a href="/codigo-fonte">Código-fonte (AGPL)</a>
+        <span>Cálculos: Swiss Ephemeris</span>
+        <span>Cidades: <a href="https://www.geonames.org" rel="noopener">GeoNames</a> (CC BY 4.0)</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

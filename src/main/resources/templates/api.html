@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos :: cabeca(titulo=${txt.texto('site.api.titulo') + ' · Lumière Astrale'}, descricao='O mapa astral por API: posições, casas e aspectos em JSON e a roda em SVG.', indexar=true)}"></head>
+
+<body>
+  <svg th:replace="~{fragmentos :: estrela}"></svg>
+  <header th:replace="~{fragmentos :: cabecalho(pagina='api')}"></header>
+  <main>
+    <section class="faixa veludo">
+      <div class="miolo">
+        <p class="sobrelinha">Lumière Astrale</p>
+        <h1 th:text="${txt.texto('site.api.titulo')}">API</h1>
+        <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+      </div>
+    </section>
+    <div class="miolo">
+      <article class="leitura pagina-de-texto">
+        <div th:utext="${txt.html('site.api.texto')}"></div>
+        <pre class="exemplo">POST /api/v1/mapa
+Authorization: Bearer la_…
+Content-Type: application/json
+
+{ "data": "1987-03-14", "hora": "14:30", "cidadeId": 3390760,
+  "casas": "P", "zodiaco": "tropical", "textos": true }</pre>
+        <p>Também: <code>POST /api/v1/mapa.svg</code> (a roda) e <code>GET /api/v1/cidades?q=recife</code>.</p>
+      </article>
+      <th:block th:with="c=${txt.texto('site.api.contato')}">
+        <div class="acoes" th:if="${!#strings.isEmpty(c)}">
+          <a class="botao botao-casa" th:href="${#strings.contains(c, '@') and !#strings.startsWith(c, 'mailto:') ? 'mailto:' + c : c}">Entrar em contato</a>
+        </div>
+      </th:block>
+    </div>
+  </main>
+  <footer th:replace="~{fragmentos :: rodape}"></footer>
+</body>
+
+</html>

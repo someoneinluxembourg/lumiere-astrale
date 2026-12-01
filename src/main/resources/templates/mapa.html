@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos :: cabeca(titulo=${'Mapa astral · ' + ap.titulo()}, descricao=null, indexar=false)}"></head>
+
+<body>
+  <svg th:replace="~{fragmentos :: estrela}"></svg>
+  <th:block th:utext="${simbolos}"></th:block>
+  <header th:replace="~{fragmentos :: cabecalho(pagina='mapa')}"></header>
+
+  <main>
+    <section class="faixa veludo">
+      <div class="miolo">
+        <p class="sobrelinha">Mapa astral</p>
+        <h1 th:text="${ap.titulo()}">O seu mapa</h1>
+        <p class="detalhes">
+          <span th:text="${ap.data()}"></span>
+          <span th:if="${ap.hora()}" th:text="${ap.hora()}"></span>
+          <span th:text="${ap.local()}"></span>
+        </p>
+        <p class="conversao" th:if="${ap.conversao()}">
+          <span th:text="${ap.conversao()}"></span>
+          <span th:if="${mapa.pedido().zodiaco().name() == 'SIDERAL'}"> · zodíaco sideral (Lahiri)</span>
+        </p>
+        <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+      </div>
+    </section>
+
+    <div class="miolo">
+      <div class="mapa-topo">
+        <div>
+          <div class="alerta ouro" th:if="${ap.aviso()}" th:text="${ap.aviso()}" style="margin-top:0"></div>
+          <div class="alerta ouro" th:unless="${mapa.momento().horaConhecida()}" style="margin-top:0">
+            <div th:utext="${txt.html('site.mapa.sem-hora')}"></div>
+            <p th:if="${mapa.luaDoDia() != null and mapa.luaDoDia().mudouDeSigno()}" style="margin-top:.5rem">
+              <strong>A Lua mudou de signo neste dia:</strong>
+              <span th:text="${'de ' + mapa.luaDoDia().signoDoComeco().nome + ' para ' + mapa.luaDoDia().signoDoFim().nome + '.'}"></span>
+            </p>
+          </div>
+          <figure class="cartao cartao-da-roda" style="margin:0">
+            <div th:utext="${roda}"></div>
+            <figcaption class="legenda">
+              <span><i style="border-color:#b8923a"></i>harmônicos</span>
+              <span><i style="border-color:#770c0c"></i>tensos</span>
+              <span><i style="border-color:#8a7f73; border-top-style:dashed"></i>ajuste</span>
+              <span th:if="${mapa.casas() != null}" th:text="${mapa.casas().sistema().nome}"></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <aside class="pilares">
+          <article class="cartao pilar" th:each="pl : ${pilares}">
+            <span class="selo">
+              <svg class="glifo"><use th:href="|#s-${pl.signo().glifoId()}|" /></svg>
+            </span>
+            <p class="sobrelinha" th:text="${pl.corpo().nome}">Sol</p>
+            <h3>
+              <span th:text="${pl.signo().nome}">Leão</span>
+              <span class="grau" th:text="${pl.grau()}"></span>
+            </h3>
+            <div class="texto" th:utext="${pl.html()}"></div>
+          </article>
+        </aside>
+      </div>
+
+      <section class="secao">
+        <div class="cabeca-da-secao">
+          <h2>O céu do nascimento</h2>
+          <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+        </div>
+        <div class="duas">
+          <div class="cartao cartao-com-titulo">
+            <h3>Posições <small th:text="${mapa.faseDaLua().nome()}"></small></h3>
+            <table class="tabela">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Signo</th>
+                  <th class="num">Grau</th>
+                  <th th:if="${mapa.casas() != null}">Casa</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="p : ${mapa.posicoes()}">
+                  <td>
+                    <span class="corpo-nome">
+                      <svg th:if="${p.corpo().glifo != 0}" class="glifo" aria-hidden="true"><use th:href="|#s-${p.corpo().glifoId()}|" /></svg>
+                      <span th:text="${p.corpo().nome}">Sol</span>
+                    </span>
+                  </td>
+                  <td>
+                    <span class="signo">
+                      <svg class="glifo" aria-hidden="true"><use th:href="|#s-${p.signo().glifoId()}|" /></svg>
+                      <span th:text="${p.signo().nome}"></span>
+                    </span>
+                  </td>
+                  <td class="num"><span th:text="${p.grau()}"></span><span class="retro" th:if="${p.retrogrado()}" title="Retrógrado">R</span></td>
+                  <td th:if="${mapa.casas() != null}" class="num" th:text="${p.casa()}"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:1.5rem">
+            <div class="cartao cartao-com-titulo" th:if="${mapa.casas() != null}">
+              <h3>Casas <small th:text="${mapa.casas().sistema().nome}"></small></h3>
+              <p class="alerta ouro" th:if="${mapa.casas().trocou()}"
+                th:text="${mapa.casas().pedido().nome + ' não existe nesta latitude; as casas saíram em Porfírio.'}"></p>
+              <div class="casas">
+                <div th:each="i : ${#numbers.sequence(1, 12)}">
+                  <b th:text="${i}"></b>
+                  <span class="signo">
+                    <svg class="glifo" aria-hidden="true" style="color:var(--ouro-500)"><use th:href="|#s-${mapa.casas().signoDaCasa(i).glifoId()}|" /></svg>
+                    <span th:text="${mapa.casas().signoDaCasa(i).nome}"></span>
+                  </span>
+                  <span class="num" th:text="${mapa.casas().grauDaCasa(i)}"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cartao cartao-com-titulo">
+              <h3>Elementos e modalidades</h3>
+              <div class="barras" th:with="total=${mapa.distribuicao().total()}">
+                <div class="barra" th:each="e : ${mapa.distribuicao().elementos().entrySet()}"
+                  th:classappend="${e.key == mapa.distribuicao().elementoDominante()} ? 'dominante'">
+                  <span th:text="${e.key.nome}"></span>
+                  <span class="trilho"><span class="cheio" th:style="${'width:' + (e.value * 100 / total) + '%'}"></span></span>
+                  <b th:text="${e.value}"></b>
+                </div>
+              </div>
+              <div class="barras" th:with="total=${mapa.distribuicao().total()}">
+                <div class="barra" th:each="e : ${mapa.distribuicao().modalidades().entrySet()}"
+                  th:classappend="${e.key == mapa.distribuicao().modalidadeDominante()} ? 'dominante'">
+                  <span th:text="${e.key.nome}"></span>
+                  <span class="trilho"><span class="cheio" th:style="${'width:' + (e.value * 100 / total) + '%'}"></span></span>
+                  <b th:text="${e.value}"></b>
+                </div>
+              </div>
+              <div class="destaque">
+                <p><strong th:text="${mapa.distribuicao().elementoDominante().nome}"></strong> ·
+                  <span th:utext="${txt.linha('elemento.' + mapa.distribuicao().elementoDominante().chave)}"></span></p>
+                <p><strong th:text="${mapa.distribuicao().modalidadeDominante().nome}"></strong> ·
+                  <span th:utext="${txt.linha('modalidade.' + mapa.distribuicao().modalidadeDominante().chave)}"></span></p>
+              </div>
+            </div>
+            <div class="cartao cartao-com-titulo">
+            <h3>Fase da Lua</h3>
+            <div class="fase">
+              <span th:utext="${lua}"></span>
+              <div>
+                <p class="titulo" style="font-size:1.25rem; color:var(--casa-900)" th:text="${mapa.faseDaLua().nome()}"></p>
+                <div style="color:var(--tinta-suave); font-size:.95rem" th:utext="${txt.html('fase.' + mapa.faseDaLua().chave())}"></div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem">
+          <div class="cartao cartao-com-titulo">
+            <h3>Aspectos <small th:text="${#lists.size(mapa.aspectos()) + ' encontrados'}"></small></h3>
+            <ul class="aspectos">
+              <li th:each="a : ${mapa.aspectos()}">
+                <svg th:if="${a.a().glifo != 0}" class="glifo" aria-hidden="true"><use th:href="|#s-${a.a().glifoId()}|" /></svg>
+                <span th:text="${a.a().glifo != 0 ? '' : a.a().sigla()}"></span>
+                <span class="tipo" th:classappend="${#strings.toLowerCase(a.tipo().natureza.name())}" th:title="${a.tipo().nome}">
+                  <svg aria-hidden="true" fill="currentColor"><use th:href="|#s-${a.tipo().glifoId()}|" /></svg>
+                </span>
+                <svg th:if="${a.b().glifo != 0}" class="glifo" aria-hidden="true"><use th:href="|#s-${a.b().glifoId()}|" /></svg>
+                <span th:text="${a.b().glifo != 0 ? '' : a.b().sigla()}"></span>
+                <span th:text="${a.a().nome + ' ' + #strings.toLowerCase(a.tipo().nome) + ' ' + a.b().nome}"></span>
+                <span class="orbe" th:text="${a.orbeTexto()}"></span>
+              </li>
+            </ul>
+            <details class="explica">
+              <summary>O que são os aspectos</summary>
+              <dl>
+                <th:block th:each="t : ${tiposDeAspecto}">
+                  <dt th:text="${t.nome}"></dt>
+                  <dd th:utext="${txt.html('aspecto.' + t.chave)}"></dd>
+                </th:block>
+              </dl>
+            </details>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="secao">
+        <div class="cabeca-da-secao">
+          <h2>A leitura</h2>
+          <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+        </div>
+        <div class="leituras">
+          <article class="cartao leitura-item" th:each="it : ${itens}">
+            <span class="selo" th:classappend="${it.posicao().corpo().glifo == 0} ? 'sigla'">
+              <svg th:if="${it.posicao().corpo().glifo != 0}" class="glifo"><use th:href="|#s-${it.posicao().corpo().glifoId()}|" /></svg>
+              <th:block th:if="${it.posicao().corpo().glifo == 0}" th:text="${it.posicao().corpo().sigla()}"></th:block>
+            </span>
+            <h3 th:text="${it.titulo()}">Sol em Leão</h3>
+            <span class="grau" th:text="${it.posicao().grau() + (it.posicao().retrogrado() ? ' · retrógrado' : '')}"></span>
+            <div class="texto" th:utext="${it.html()}"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="convite veludo" th:with="link=${txt.texto('site.mapa.convite.link')}">
+        <svg class="estrela-fundo" aria-hidden="true"><use href="#estrela" /></svg>
+        <p class="sobrelinha" style="color:var(--ouro-300)">Lumière de la Liberté</p>
+        <h2 th:text="${txt.texto('site.mapa.convite.titulo')}" style="margin-top:.6rem">Para ir mais fundo</h2>
+        <div th:utext="${txt.html('site.mapa.convite.texto')}"></div>
+        <a th:if="${!#strings.isEmpty(link)}" class="botao botao-ouro" th:href="${link}" rel="noopener"
+          th:text="${txt.texto('site.mapa.convite.botao')}">Agendar uma consulta</a>
+      </section>
+
+      <div class="acoes">
+        <a href="/" class="botao botao-linha">Fazer outro mapa</a>
+        <button type="button" class="botao botao-linha" data-imprimir>Imprimir</button>
+      </div>
+    </div>
+  </main>
+
+  <footer th:replace="~{fragmentos :: rodape}"></footer>
+  <script src="/js/astrale.js" defer></script>
+</body>
+
+</html>

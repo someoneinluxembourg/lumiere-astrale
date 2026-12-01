@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos :: cabeca(titulo='Entrar · Lumière Astrale', descricao=null, indexar=false)}"></head>
+
+<body>
+  <svg th:replace="~{fragmentos :: estrela}"></svg>
+  <header th:replace="~{fragmentos :: cabecalho(pagina='admin')}"></header>
+  <main class="miolo">
+    <form class="cartao entrar" method="post" action="/admin/entrar">
+      <h1 class="titulo" style="font-size:1.7rem; color:var(--casa-900)">Edição</h1>
+      <div class="ornamento" aria-hidden="true" style="margin:.6rem 0 1.4rem"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+      <div class="alerta" th:if="${param.erro}">Usuário ou senha não conferem.</div>
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+      <div class="campos" style="grid-template-columns:1fr">
+        <div class="campo">
+          <label for="username">Usuário</label>
+          <input id="username" name="username" autocomplete="username" required autofocus>
+        </div>
+        <div class="campo">
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="enviar"><button class="botao botao-casa" type="submit">Entrar</button></div>
+      </div>
+    </form>
+  </main>
+</body>
+
+</html>

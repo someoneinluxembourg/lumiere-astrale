@@ -1,0 +1,6 @@
+.local/
+target/
+dados/
+*.db
+*.db-wal
+*.db-shm

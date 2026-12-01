@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos :: cabeca(titulo='Lumière Astrale · Mapa astral', descricao=${txt.texto('site.inicio.subtitulo')}, indexar=true)}"></head>
+
+<body>
+  <svg th:replace="~{fragmentos :: estrela}"></svg>
+  <header th:replace="~{fragmentos :: cabecalho(pagina='inicio')}"></header>
+
+  <main>
+    <section class="abertura veludo">
+      <svg class="estrela-fundo" aria-hidden="true"><use href="#estrela" /></svg>
+      <svg class="estrela-fundo esquerda" aria-hidden="true"><use href="#estrela" /></svg>
+      <div class="miolo">
+        <p class="sobrelinha" style="color: var(--ouro-300)" th:text="${txt.texto('site.inicio.sobrelinha')}">Mapa astral</p>
+        <h1 th:text="${txt.texto('site.inicio.titulo')}">Lumière Astrale</h1>
+        <div class="subtitulo" th:utext="${txt.html('site.inicio.subtitulo')}"></div>
+      </div>
+    </section>
+
+    <div class="miolo">
+      <form class="cartao cartao-do-formulario" method="post" action="/mapa" th:object="${form}" autocomplete="off"
+        id="formulario">
+        <h2 th:text="${txt.texto('site.formulario.titulo')}">Faça o seu mapa</h2>
+        <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+
+        <div class="alerta" th:if="${erro}" th:text="${erro}" role="alert"></div>
+
+        <div class="campos">
+          <div class="campo inteiro">
+            <label for="nome">Nome</label>
+            <input id="nome" th:field="*{nome}" maxlength="80" placeholder="Opcional, só para o título">
+          </div>
+          <div class="campo">
+            <label for="data">Data de nascimento</label>
+            <input id="data" type="date" th:field="*{data}" min="1800-01-01" max="2399-12-31" required
+              th:classappend="${campo == 'data'} ? 'erro-do-campo'">
+          </div>
+          <div class="campo">
+            <label for="hora">Hora</label>
+            <input id="hora" type="time" th:field="*{hora}" th:disabled="*{semHora}"
+              th:classappend="${campo == 'hora'} ? 'erro-do-campo'">
+            <label class="marcar"><input type="checkbox" id="semHora" th:field="*{semHora}"> Não sei a hora</label>
+          </div>
+          <div class="campo inteiro">
+            <label for="cidade">Cidade de nascimento</label>
+            <input id="cidade" th:field="*{cidade}" placeholder="Recife, Lisboa, Luxembourg..."
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" required
+              th:classappend="${campo == 'cidade'} ? 'erro-do-campo'">
+            <input type="hidden" id="cidadeId" th:field="*{cidadeId}">
+            <ul id="sugestoes" class="sugestoes" role="listbox" hidden></ul>
+          </div>
+
+          <details class="ajustes">
+            <summary>Ajustes</summary>
+            <div class="campos">
+              <div class="campo">
+                <label for="casas">Sistema de casas</label>
+                <select id="casas" th:field="*{casas}">
+                  <option th:each="s : ${sistemas}" th:value="${s.letra}" th:text="${s.nome}">Placidus</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="zodiaco">Zodíaco</label>
+                <select id="zodiaco" th:field="*{zodiaco}">
+                  <option value="tropical">Tropical</option>
+                  <option value="sideral">Sideral (Lahiri)</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <div class="enviar">
+            <button type="submit" class="botao botao-casa">Ver o mapa</button>
+            <p class="privacidade">
+              <svg aria-hidden="true"><use href="#cadeado" /></svg>
+              <span th:text="${txt.texto('site.formulario.privacidade')}"></span>
+            </p>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <section class="secao">
+      <div class="miolo">
+        <div class="cabeca-da-secao">
+          <h2 th:text="${txt.texto('site.inicio.secao')}">O que o mapa mostra</h2>
+          <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+        </div>
+        <div class="tres">
+          <article class="cartao cartao-de-tema" th:each="n : ${ {1, 2, 3} }">
+            <svg aria-hidden="true"><use href="#estrela" /></svg>
+            <h3 th:text="${txt.texto('site.inicio.cartao' + n + '.titulo')}"></h3>
+            <div th:utext="${txt.html('site.inicio.cartao' + n + '.texto')}"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer th:replace="~{fragmentos :: rodape}"></footer>
+  <script src="/js/astrale.js" defer></script>
+</body>
+
+</html>

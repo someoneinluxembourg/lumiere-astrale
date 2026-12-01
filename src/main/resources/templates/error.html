@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos :: cabeca(titulo='Lumière Astrale', descricao=null, indexar=false)}"></head>
+
+<body>
+  <svg th:replace="~{fragmentos :: estrela}"></svg>
+  <header th:replace="~{fragmentos :: cabecalho(pagina='erro')}"></header>
+  <main>
+    <section class="faixa veludo">
+      <div class="miolo">
+        <p class="sobrelinha" th:text="${status}">404</p>
+        <h1 th:text="${status == 404} ? 'Página não encontrada' : 'Algo deu errado'">Página não encontrada</h1>
+        <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+      </div>
+    </section>
+    <div class="acoes"><a href="/" class="botao botao-casa">Voltar ao início</a></div>
+  </main>
+  <footer th:replace="~{fragmentos :: rodape}"></footer>
+</body>
+
+</html>

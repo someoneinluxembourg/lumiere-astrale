@@ -1,0 +1,17 @@
+# Lumiere Astrale. A senha da edicao vem do .env (ASTRALE_ADMIN_SENHA), fora do repositorio.
+services:
+  astrale:
+    image: lumiere-astrale:atual
+    build: .
+    restart: unless-stopped
+    environment:
+      ASTRALE_ADMIN_USUARIO: ${ASTRALE_ADMIN_USUARIO:-admin}
+      ASTRALE_ADMIN_SENHA: ${ASTRALE_ADMIN_SENHA:?defina ASTRALE_ADMIN_SENHA no .env}
+      ASTRALE_ENDERECO: ${ASTRALE_ENDERECO:-}
+    volumes:
+      - dados:/dados
+    ports:
+      - "${ASTRALE_ESCUTA:-127.0.0.1:8300}:8300"
+
+volumes:
+  dados:

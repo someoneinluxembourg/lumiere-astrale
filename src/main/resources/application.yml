@@ -1,0 +1,48 @@
+server:
+  port: ${ASTRALE_PORTA:8300}
+  # atras do proxy (NPM): o IP de quem pede vem do X-Forwarded-For
+  forward-headers-strategy: native
+  servlet:
+    session:
+      cookie:
+        same-site: lax
+        http-only: true
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,application/javascript,application/json,image/svg+xml
+
+spring:
+  application:
+    name: lumiere-astrale
+  datasource:
+    url: jdbc:sqlite:${ASTRALE_BANCO:./dados/astrale.db}?journal_mode=WAL&busy_timeout=5000
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 4
+  sql:
+    init:
+      mode: always
+  thymeleaf:
+    cache: ${ASTRALE_CACHE_DAS_TELAS:true}
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 7d
+  mvc:
+    problemdetails:
+      enabled: true
+
+astrale:
+  biblioteca: ${ASTRALE_SWISSEPH:/opt/astrale/swisseph/libswe.so}
+  efemerides: ${ASTRALE_EFEMERIDES:/opt/astrale/swisseph/ephe}
+  geonames: ${ASTRALE_GEONAMES:/opt/astrale/geonames}
+  codigo-fonte: ${ASTRALE_CODIGO_FONTE:/opt/astrale/lumiere-astrale-fonte.tar.gz}
+  endereco: ${ASTRALE_ENDERECO:}
+  admin:
+    usuario: ${ASTRALE_ADMIN_USUARIO:admin}
+    senha: ${ASTRALE_ADMIN_SENHA:}
+
+logging:
+  level:
+    root: info

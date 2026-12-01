@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos :: cabeca(titulo=${txt.texto('site.sobre.titulo') + ' · Lumière Astrale'}, descricao=${txt.texto('site.inicio.subtitulo')}, indexar=true)}"></head>
+
+<body>
+  <svg th:replace="~{fragmentos :: estrela}"></svg>
+  <header th:replace="~{fragmentos :: cabecalho(pagina='sobre')}"></header>
+  <main>
+    <section class="faixa veludo">
+      <div class="miolo">
+        <p class="sobrelinha">Lumière Astrale</p>
+        <h1 th:text="${txt.texto('site.sobre.titulo')}">Sobre</h1>
+        <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+      </div>
+    </section>
+    <div class="miolo">
+      <article class="leitura pagina-de-texto" th:utext="${txt.html('site.sobre.texto')}"></article>
+      <div class="acoes"><a href="/" class="botao botao-casa">Fazer o meu mapa</a></div>
+    </div>
+  </main>
+  <footer th:replace="~{fragmentos :: rodape}"></footer>
+</body>
+
+</html>

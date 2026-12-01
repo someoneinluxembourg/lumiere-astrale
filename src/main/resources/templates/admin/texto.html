@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos :: cabeca(titulo=${t.definicao().rotulo() + ' · Lumière Astrale'}, descricao=null, indexar=false)}"></head>
+
+<body>
+  <header th:replace="~{admin/barra :: barra(pagina='textos')}"></header>
+  <main class="miolo admin">
+    <p><a href="/admin">← Textos</a></p>
+    <p class="sobrelinha" style="color:var(--ouro-600)" th:text="${t.definicao().grupo()}"></p>
+    <h1 th:text="${t.definicao().rotulo()}"></h1>
+
+    <div class="alerta ouro" th:if="${aviso}" th:text="${aviso}"></div>
+
+    <form class="editor" method="post" th:action="@{/admin/textos/{c}(c=${t.definicao().chave()})}">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+      <div class="campo">
+        <label for="conteudo">Texto</label>
+        <input th:if="${t.definicao().formato().name() == 'CURTO'}" id="conteudo" name="conteudo" th:value="${t.conteudo()}">
+        <textarea th:unless="${t.definicao().formato().name() == 'CURTO'}" id="conteudo" name="conteudo"
+          th:text="${t.conteudo()}"></textarea>
+        <p class="dica">Linha em branco separa parágrafos · **negrito** · *itálico* · [texto](https://endereço)</p>
+      </div>
+      <div class="linha-de-botoes">
+        <button type="submit" class="botao botao-casa">Salvar</button>
+        <button type="submit" class="botao botao-linha" th:if="${t.editado()}" th:formaction="@{/admin/textos/{c}/restaurar(c=${t.definicao().chave()})}">Restaurar o padrão</button>
+      </div>
+    </form>
+
+    <section class="cartao previa-do-texto" th:if="${!#strings.isEmpty(t.conteudo())}">
+      <p class="rotulo" style="margin-bottom:.6rem">Como aparece</p>
+      <div th:utext="${previa}"></div>
+    </section>
+
+    <section class="cartao previa-do-texto" th:if="${t.editado() and !#strings.isEmpty(t.definicao().padrao())}">
+      <p class="rotulo" style="margin-bottom:.6rem">O padrão</p>
+      <div th:utext="${previaDoPadrao}"></div>
+    </section>
+  </main>
+</body>
+
+</html>

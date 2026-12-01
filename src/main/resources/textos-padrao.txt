@@ -1,0 +1,247 @@
+# Os textos que o site mostra quando ninguem os editou.
+# Cada um comeca em "@ chave | Grupo | Rotulo | curto|longo"; o conteudo vai ate' o proximo "@".
+# No conteudo: linha em branco separa paragrafos, **negrito**, *italico* e [texto](https://link).
+
+@ site.inicio.sobrelinha | Site | Início: sobrelinha | curto
+Mapa astral
+@ site.inicio.titulo | Site | Início: título | curto
+Lumière Astrale
+@ site.inicio.subtitulo | Site | Início: subtítulo | longo
+O céu do instante em que você nasceu, calculado com precisão astronômica e lido à luz da tradição.
+@ site.formulario.titulo | Site | Formulário: título | curto
+Faça o seu mapa
+@ site.formulario.privacidade | Site | Formulário: nota de privacidade | curto
+Nada do que você digita fica guardado: o mapa é calculado, entregue, e os dados somem.
+@ site.inicio.secao | Site | Início: título da seção | curto
+O que o mapa mostra
+@ site.inicio.cartao1.titulo | Site | Início: cartão 1, título | curto
+O céu do nascimento
+@ site.inicio.cartao1.texto | Site | Início: cartão 1, texto | longo
+O Sol, a Lua e os planetas, cada um no seu signo, no instante e no lugar exatos em que você nasceu.
+@ site.inicio.cartao2.titulo | Site | Início: cartão 2, título | curto
+Ascendente e casas
+@ site.inicio.cartao2.texto | Site | Início: cartão 2, texto | longo
+Com a hora certa, o mapa ganha o Ascendente e as doze casas: as áreas da vida em que cada energia se manifesta.
+@ site.inicio.cartao3.titulo | Site | Início: cartão 3, título | curto
+Os aspectos
+@ site.inicio.cartao3.texto | Site | Início: cartão 3, texto | longo
+Os ângulos entre os planetas mostram como as suas forças conversam: onde há fluidez e onde há desafio.
+@ site.mapa.sem-hora | Site | Mapa: aviso de mapa sem hora | longo
+Sem a hora do nascimento, o mapa sai sem o Ascendente e sem as casas, e a Lua pode ter mudado de signo durante o dia. Se conseguir a hora (a certidão costuma trazer), refaça o mapa.
+@ site.mapa.convite.titulo | Site | Mapa: convite, título | curto
+Para ir mais fundo
+@ site.mapa.convite.texto | Site | Mapa: convite, texto | longo
+Um mapa é um ponto de partida. Numa consulta, a leitura considera o mapa inteiro, a sua história e o seu momento.
+@ site.mapa.convite.botao | Site | Mapa: convite, botão | curto
+Agendar uma consulta
+@ site.mapa.convite.link | Site | Mapa: convite, endereço do botão | curto
+https://lumieredelaliberte.org
+@ site.sobre.titulo | Site | Sobre: título | curto
+Sobre o Lumière Astrale
+@ site.sobre.texto | Site | Sobre: texto | longo
+O Lumière Astrale calcula o mapa astral a partir da data, da hora e do lugar de nascimento. As posições vêm da Swiss Ephemeris, a base de cálculo dos principais programas de astrologia, com dados da NASA.
+
+**Fuso e horário de verão.** A hora informada é convertida para o tempo universal com o fuso que valia naquele lugar e naquele dia, incluindo o horário de verão, que em muitos países mudou quase todo ano.
+
+**Privacidade.** Nada do que você digita fica guardado. O mapa é calculado e entregue; não guardamos nomes, datas nem lugares.
+
+**Código aberto.** O Lumière Astrale é software livre, sob a licença AGPL. O código-fonte está no rodapé de todas as páginas.
+
+O Lumière Astrale é um projeto da [Lumière de la Liberté](https://lumieredelaliberte.org).
+@ site.api.titulo | Site | API: título | curto
+API
+@ site.api.texto | Site | API: texto | longo
+O Lumière Astrale também responde por API: os mesmos cálculos do site, em JSON, e a roda do mapa em SVG, para usar em outros sistemas.
+
+Por enquanto, o acesso é reservado aos sistemas da Lumière de la Liberté. Se você tem interesse em usar a API, entre em contato.
+@ site.api.contato | Site | API: contato (e-mail ou endereço) | curto
+
+@ site.rodape.texto | Site | Rodapé: texto | curto
+Um projeto da Lumière de la Liberté
+@ site.rodape.link | Site | Rodapé: endereço da casa | curto
+https://lumieredelaliberte.org
+
+@ planeta.sol | Planetas e pontos | Sol
+O Sol é o centro do mapa: a identidade, a vitalidade e aquilo que você veio expressar. Mostra onde você busca brilhar e o que dá sentido à sua vontade.
+@ planeta.lua | Planetas e pontos | Lua
+A Lua fala das emoções, das necessidades e da memória afetiva. Mostra o que traz segurança, como você reage por instinto e do que precisa para se sentir em casa.
+@ planeta.mercurio | Planetas e pontos | Mercúrio
+Mercúrio é a mente e a palavra: como você pensa, aprende, fala e troca com o mundo.
+@ planeta.venus | Planetas e pontos | Vênus
+Vênus rege o amor, a beleza e os valores. Mostra o que você acha belo, como se relaciona e o que lhe dá prazer.
+@ planeta.marte | Planetas e pontos | Marte
+Marte é a força de ação: o desejo, a coragem e o modo de lutar pelo que se quer.
+@ planeta.jupiter | Planetas e pontos | Júpiter
+Júpiter é expansão e fé. Mostra onde a vida tende a crescer, onde há generosidade e busca de sentido.
+@ planeta.saturno | Planetas e pontos | Saturno
+Saturno é o mestre do tempo: limites, responsabilidade e maturidade. Onde ele está, a vida pede esforço, e o esforço constrói o que dura.
+@ planeta.urano | Planetas e pontos | Urano
+Urano traz o novo e o inesperado: liberdade, originalidade e rupturas que libertam. Por andar devagar, marca também a sua geração.
+@ planeta.netuno | Planetas e pontos | Netuno
+Netuno é o sonho, a intuição e a espiritualidade. Dissolve fronteiras, inspira e às vezes confunde. Também marca a geração.
+@ planeta.plutao | Planetas e pontos | Plutão
+Plutão é a transformação profunda: morte e renascimento, poder e regeneração. Mostra onde a vida pede que você se refaça.
+@ planeta.nodo-norte | Planetas e pontos | Nodo Norte
+O Nodo Norte aponta o caminho de crescimento: o que a alma veio aprender e desenvolver nesta vida, ainda que pareça pouco familiar.
+@ planeta.nodo-sul | Planetas e pontos | Nodo Sul
+O Nodo Sul mostra o que já é conhecido: os talentos trazidos e a zona de conforto, que nutre, mas também pode prender.
+@ planeta.lilith | Planetas e pontos | Lilith
+Lilith, a Lua Negra, fala do que é selvagem e insubmisso em você: desejos e forças que não aceitam ser domesticados.
+@ planeta.quiron | Planetas e pontos | Quíron
+Quíron é a ferida e o curador: onde há uma dor antiga e onde, ao cuidar dela, nasce a capacidade de curar os outros.
+@ planeta.ascendente | Planetas e pontos | Ascendente
+O Ascendente é o signo que surgia no horizonte leste no instante do nascimento. É a porta de entrada do mapa: o jeito de se apresentar, o corpo e o modo de começar as coisas.
+@ planeta.meio-do-ceu | Planetas e pontos | Meio do Céu
+O Meio do Céu é o ponto mais alto do mapa. Fala da vocação, da carreira, da imagem pública e daquilo pelo que você quer ser reconhecido.
+
+@ signo.aries | Signos | Áries
+Áries abre o zodíaco. Signo de fogo e cardinal, é impulso, coragem e iniciativa: a força de quem começa, age e se lança.
+@ signo.touro | Signos | Touro
+Touro é terra fixa: estabilidade, sensualidade e paciência. Constrói devagar e aprecia o que é concreto e o prazer dos sentidos.
+@ signo.gemeos | Signos | Gêmeos
+Gêmeos é ar mutável: curiosidade, comunicação e movimento. Liga ideias e pessoas, aprende rápido e precisa de variedade.
+@ signo.cancer | Signos | Câncer
+Câncer é água cardinal: cuidado, memória e proteção. Sente fundo, nutre quem ama e precisa de um lugar para chamar de lar.
+@ signo.leao | Signos | Leão
+Leão é fogo fixo: calor, generosidade e expressão. Quer criar, brilhar e ser reconhecido pelo que tem de único.
+@ signo.virgem | Signos | Virgem
+Virgem é terra mutável: análise, serviço e aprimoramento. Repara nos detalhes, organiza e encontra sentido em ser útil.
+@ signo.libra | Signos | Libra
+Libra é ar cardinal: harmonia, beleza e relação. Busca equilíbrio, justiça e o encontro com o outro.
+@ signo.escorpiao | Signos | Escorpião
+Escorpião é água fixa: intensidade, profundidade e transformação. Vai ao fundo das coisas e não teme o que está escondido.
+@ signo.sagitario | Signos | Sagitário
+Sagitário é fogo mutável: fé, expansão e busca de sentido. Quer horizontes largos, viagens, filosofia e verdade.
+@ signo.capricornio | Signos | Capricórnio
+Capricórnio é terra cardinal: ambição, disciplina e estrutura. Sobe a montanha passo a passo e constrói para durar.
+@ signo.aquario | Signos | Aquário
+Aquário é ar fixo: liberdade, originalidade e senso coletivo. Pensa o futuro, rompe convenções e valoriza a amizade.
+@ signo.peixes | Signos | Peixes
+Peixes fecha o zodíaco. Água mutável, é sensibilidade, compaixão e imaginação: dissolve fronteiras e se liga ao invisível.
+
+@ signo.aries.expressao | Expressão dos signos | Áries | curto
+ganha coragem, impulso e vontade de começar
+@ signo.touro.expressao | Expressão dos signos | Touro | curto
+busca estabilidade, conforto e prazer nas coisas concretas
+@ signo.gemeos.expressao | Expressão dos signos | Gêmeos | curto
+se torna curiosa, comunicativa e versátil
+@ signo.cancer.expressao | Expressão dos signos | Câncer | curto
+se volta para o cuidado, a emoção e o sentimento de pertencer
+@ signo.leao.expressao | Expressão dos signos | Leão | curto
+se expressa com calor, generosidade e vontade de brilhar
+@ signo.virgem.expressao | Expressão dos signos | Virgem | curto
+procura precisão, método e utilidade
+@ signo.libra.expressao | Expressão dos signos | Libra | curto
+busca harmonia, equilíbrio e parceria
+@ signo.escorpiao.expressao | Expressão dos signos | Escorpião | curto
+se torna intensa, profunda e transformadora
+@ signo.sagitario.expressao | Expressão dos signos | Sagitário | curto
+busca horizontes, sentido e liberdade
+@ signo.capricornio.expressao | Expressão dos signos | Capricórnio | curto
+se organiza com disciplina, ambição e senso de responsabilidade
+@ signo.aquario.expressao | Expressão dos signos | Aquário | curto
+se torna original, livre e voltada ao coletivo
+@ signo.peixes.expressao | Expressão dos signos | Peixes | curto
+ganha sensibilidade, compaixão e imaginação
+
+@ casa.1 | Casas | Casa 1
+A casa 1 começa no Ascendente: é a identidade, o corpo, a aparência e o modo de se lançar na vida.
+@ casa.2 | Casas | Casa 2
+A casa 2 fala dos recursos: dinheiro, bens, talentos e aquilo que você valoriza.
+@ casa.3 | Casas | Casa 3
+A casa 3 é a comunicação, o aprendizado, os irmãos, a vizinhança e os pequenos deslocamentos.
+@ casa.4 | Casas | Casa 4
+A casa 4 começa no Fundo do Céu: o lar, a família, as raízes e a vida íntima.
+@ casa.5 | Casas | Casa 5
+A casa 5 é a criatividade, o prazer, o romance, os filhos e tudo o que se faz por amor.
+@ casa.6 | Casas | Casa 6
+A casa 6 fala do cotidiano: trabalho, rotina, saúde e serviço.
+@ casa.7 | Casas | Casa 7
+A casa 7 começa no Descendente: os relacionamentos, as parcerias, o casamento e também os adversários declarados.
+@ casa.8 | Casas | Casa 8
+A casa 8 é a das transformações: intimidade, crises, heranças, os recursos partilhados e os mistérios.
+@ casa.9 | Casas | Casa 9
+A casa 9 é a busca de sentido: filosofia, espiritualidade, estudos superiores e viagens longas.
+@ casa.10 | Casas | Casa 10
+A casa 10 começa no Meio do Céu: carreira, vocação, reputação e realização no mundo.
+@ casa.11 | Casas | Casa 11
+A casa 11 fala dos amigos, dos grupos, das causas coletivas e dos projetos para o futuro.
+@ casa.12 | Casas | Casa 12
+A casa 12 é o recolhimento: o inconsciente, a espiritualidade, o que fica oculto e o que se cura no silêncio.
+
+@ casa.1.tema | Temas das casas | Casa 1 | curto
+na identidade, no corpo e no modo de se apresentar
+@ casa.2.tema | Temas das casas | Casa 2 | curto
+nos recursos, no dinheiro e nos valores
+@ casa.3.tema | Temas das casas | Casa 3 | curto
+na comunicação, no estudo e no ambiente próximo
+@ casa.4.tema | Temas das casas | Casa 4 | curto
+no lar, na família e nas raízes
+@ casa.5.tema | Temas das casas | Casa 5 | curto
+na criatividade, no prazer e no romance
+@ casa.6.tema | Temas das casas | Casa 6 | curto
+no trabalho do dia a dia, na rotina e na saúde
+@ casa.7.tema | Temas das casas | Casa 7 | curto
+nas parcerias e nos relacionamentos
+@ casa.8.tema | Temas das casas | Casa 8 | curto
+na intimidade, nas transformações e no que é partilhado
+@ casa.9.tema | Temas das casas | Casa 9 | curto
+na fé, nos estudos e nas viagens
+@ casa.10.tema | Temas das casas | Casa 10 | curto
+na carreira, na vocação e na imagem pública
+@ casa.11.tema | Temas das casas | Casa 11 | curto
+nas amizades, nos grupos e nos projetos de futuro
+@ casa.12.tema | Temas das casas | Casa 12 | curto
+no mundo interior, na espiritualidade e no que é oculto
+
+@ aspecto.conjuncao | Aspectos | Conjunção
+Na conjunção, os dois planetas estão juntos e as suas energias se fundem: um potencializa o outro, para o bem e para o desafio.
+@ aspecto.sextil | Aspectos | Sextil
+O sextil (60°) é uma oportunidade: as energias cooperam, mas pedem iniciativa para render.
+@ aspecto.quadratura | Aspectos | Quadratura
+A quadratura (90°) é tensão que move: um desafio interno que pede ação e, por isso, faz crescer.
+@ aspecto.trigono | Aspectos | Trígono
+O trígono (120°) é fluidez: as energias se apoiam com naturalidade, como um talento que vem fácil.
+@ aspecto.quincunce | Aspectos | Quincunce
+O quincunce (150°) liga energias que não se entendem: pede ajustes constantes e jogo de cintura.
+@ aspecto.oposicao | Aspectos | Oposição
+A oposição (180°) é polaridade: duas forças frente a frente que pedem equilíbrio, muitas vezes vividas através dos outros.
+
+@ elemento.fogo | Elementos e modalidades | Fogo
+Fogo é entusiasmo, ação e inspiração. Com muito fogo, há energia para começar e vontade de viver com intensidade.
+@ elemento.terra | Elementos e modalidades | Terra
+Terra é realismo, constância e construção. Com muita terra, há senso prático e paciência para fazer as coisas acontecerem.
+@ elemento.ar | Elementos e modalidades | Ar
+Ar é pensamento, comunicação e relação. Com muito ar, há facilidade com ideias, palavras e pessoas.
+@ elemento.agua | Elementos e modalidades | Água
+Água é emoção, intuição e sensibilidade. Com muita água, a vida é sentida em profundidade.
+@ modalidade.cardinal | Elementos e modalidades | Cardinal
+Cardinal é a energia que inicia: toma a frente, abre caminhos e começa.
+@ modalidade.fixo | Elementos e modalidades | Fixo
+Fixo é a energia que sustenta: persiste, aprofunda e mantém.
+@ modalidade.mutavel | Elementos e modalidades | Mutável
+Mutável é a energia que se adapta: flexível, transforma e faz a ponte entre os ciclos.
+
+@ fase.nova | Fases da Lua | Lua Nova
+Quem nasce na Lua Nova tende a começar ciclos, agir por instinto e abrir caminhos novos.
+@ fase.crescente | Fases da Lua | Lua Crescente
+A Lua Crescente traz o impulso de crescer e se afirmar, vencendo as resistências do passado.
+@ fase.quarto-crescente | Fases da Lua | Quarto Crescente
+No Quarto Crescente, a vida pede ação e decisão: a crise que leva adiante.
+@ fase.gibosa-crescente | Fases da Lua | Gibosa Crescente
+A Gibosa Crescente é a fase do aperfeiçoamento: analisar, ajustar e preparar a plenitude.
+@ fase.cheia | Fases da Lua | Lua Cheia
+Na Lua Cheia, tudo se ilumina: a consciência, os relacionamentos e a busca de equilíbrio entre os opostos.
+@ fase.gibosa-minguante | Fases da Lua | Gibosa Minguante
+A Gibosa Minguante é a fase de partilhar: ensinar, divulgar e transmitir o que se aprendeu.
+@ fase.quarto-minguante | Fases da Lua | Quarto Minguante
+No Quarto Minguante, a vida pede revisão: deixar ir o que não serve e reorientar a consciência.
+@ fase.balsamica | Fases da Lua | Lua Balsâmica
+A Lua Balsâmica fecha o ciclo: intuição, desapego e preparo para o novo.
+
+@ molde.signo | Moldes das frases | Planeta no signo (use {signo} e {expressao}) | curto
+Em {signo}, essa energia {expressao}.
+@ molde.casa | Moldes das frases | Planeta na casa (use {casa} e {tema}) | curto
+Na casa {casa}, ela se manifesta sobretudo {tema}.
+@ molde.retrogrado | Moldes das frases | Planeta retrógrado | curto
+Retrógrado, o planeta se volta para dentro: a sua energia é vivida de modo mais reflexivo e pessoal.

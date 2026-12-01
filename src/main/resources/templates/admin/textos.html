@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos :: cabeca(titulo='Textos · Lumière Astrale', descricao=null, indexar=false)}"></head>
+
+<body>
+  <header th:replace="~{admin/barra :: barra(pagina='textos')}"></header>
+  <main class="miolo admin">
+    <h1>Textos</h1>
+    <div class="campo filtro">
+      <label for="filtro">Procurar</label>
+      <input id="filtro" type="search" placeholder="Sol, Leão, casa 7, convite...">
+    </div>
+
+    <details class="grupo" th:each="g, est : ${grupos}" th:open="${est.index < 2}">
+      <summary>
+        <span th:text="${g.key}"></span>
+        <small th:with="n=${#lists.size(g.value.?[editado()])}"
+          th:text="${#lists.size(g.value) + ' textos' + (n > 0 ? ' · ' + n + ' editados' : '')}"></small>
+      </summary>
+      <ul class="lista-de-textos">
+        <li th:each="t : ${g.value}" th:attr="data-busca=${t.definicao().rotulo() + ' ' + t.definicao().chave() + ' ' + t.conteudo()}">
+          <a th:href="@{/admin/textos/{c}(c=${t.definicao().chave()})}">
+            <span class="rotulo-do-texto" th:text="${t.definicao().rotulo()}"></span>
+            <span class="previa" th:classappend="${#strings.isEmpty(t.conteudo())} ? 'vazio'"
+              th:text="${#strings.isEmpty(t.conteudo()) ? 'vazio: usa a frase montada' : #strings.abbreviate(t.conteudo(), 140)}"></span>
+            <span class="marca-editado" th:if="${t.editado()}">editado</span>
+          </a>
+        </li>
+      </ul>
+    </details>
+  </main>
+  <script src="/js/astrale.js" defer></script>
+</body>
+
+</html>
