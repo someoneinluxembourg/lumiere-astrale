@@ -19,8 +19,9 @@ import org.springframework.stereotype.Component;
  * Os textos do site e das interpretacoes. O padrao vem de {@code textos-padrao.txt}; o que a casa
  * edita fica no banco e vale no lugar dele. "Restaurar" apaga a edicao e o padrao volta.
  *
- * As combinacoes (planeta no signo, planeta na casa) comecam vazias: enquanto vazias, a
- * interpretacao e' montada com o texto do planeta, a expressao do signo e o tema da casa.
+ * As combinacoes (planeta no signo, planeta na casa) tem o padrao em {@code textos-combinacoes.txt}
+ * (os rascunhos). A que ficar vazia tem a interpretacao montada com o texto do planeta, a
+ * expressao do signo e o tema da casa.
  */
 @Component
 public class Textos {
@@ -46,10 +47,17 @@ public class Textos {
         try (InputStream in = Textos.class.getResourceAsStream("/textos-padrao.txt")) {
             ler(new String(in.readAllBytes(), StandardCharsets.UTF_8), d);
         }
+        // os rascunhos das combinacoes; a que faltar no arquivo comeca vazia e a leitura sai dos moldes
+        Map<String, Definicao> rascunhos = new LinkedHashMap<>();
+        try (InputStream in = Textos.class.getResourceAsStream("/textos-combinacoes.txt")) {
+            if (in != null) {
+                ler(new String(in.readAllBytes(), StandardCharsets.UTF_8), rascunhos);
+            }
+        }
         for (Corpo c : Corpo.values()) {
             for (Signo s : Signo.values()) {
                 String chave = "combinacao." + c.chave + ".signo." + s.chave;
-                d.put(chave, new Definicao(chave, "Planeta no signo", c.nome + " em " + s.nome, Formato.LONGO, ""));
+                d.put(chave, new Definicao(chave, "Planeta no signo", c.nome + " em " + s.nome, Formato.LONGO, rascunho(rascunhos, chave)));
             }
         }
         for (Corpo c : Corpo.values()) {
@@ -58,12 +66,17 @@ public class Textos {
             }
             for (int casa = 1; casa <= 12; casa++) {
                 String chave = "combinacao." + c.chave + ".casa." + casa;
-                d.put(chave, new Definicao(chave, "Planeta na casa", c.nome + " na casa " + casa, Formato.LONGO, ""));
+                d.put(chave, new Definicao(chave, "Planeta na casa", c.nome + " na casa " + casa, Formato.LONGO, rascunho(rascunhos, chave)));
             }
         }
         this.definicoes = Collections.unmodifiableMap(d);
         jdbc.sql("select chave, conteudo from texto").query((rs, i) -> Map.entry(rs.getString(1), rs.getString(2)))
                 .list().forEach(e -> editados.put(e.getKey(), e.getValue()));
+    }
+
+    private static String rascunho(Map<String, Definicao> rascunhos, String chave) {
+        Definicao r = rascunhos.get(chave);
+        return r == null ? "" : r.padrao();
     }
 
     /**

@@ -1,0 +1,723 @@
+# As leituras de cada corpo em cada signo e em cada casa. Cada uma vale como o texto padrao da
+# combinacao; editar no /admin muda so' o daquela combinacao, e "Restaurar o padrao" volta a este.
+
+@ combinacao.sol.signo.aries | Planeta no signo | Sol em Áries | longo
+Com o Sol em Áries, a identidade se afirma pela ação. Há coragem, franqueza e vontade de ser o primeiro, de abrir caminhos. Você se sente vivo quando começa algo e quando enfrenta um desafio de frente; o aprendizado é dar tempo para o que começou chegar ao fim.
+@ combinacao.sol.signo.touro | Planeta no signo | Sol em Touro | longo
+Com o Sol em Touro, a identidade se constrói com calma e constância. Você busca segurança, conforto e beleza, e tem a paciência de quem planta para colher. A força está na firmeza e na lealdade; o aprendizado é não confundir estabilidade com resistência à mudança.
+@ combinacao.sol.signo.gemeos | Planeta no signo | Sol em Gêmeos | longo
+Com o Sol em Gêmeos, a identidade se expressa pela curiosidade e pela palavra. Você aprende rápido, gosta de trocar ideias e precisa de variedade para se sentir vivo. A força está na versatilidade; o aprendizado é aprofundar o que desperta interesse.
+@ combinacao.sol.signo.cancer | Planeta no signo | Sol em Câncer | longo
+Com o Sol em Câncer, a identidade nasce dos laços e do cuidado. Você é sensível, protetor e guarda as memórias com carinho; a família, de sangue ou escolhida, é o centro. A força está no acolhimento; o aprendizado é cuidar de si com a mesma dedicação.
+@ combinacao.sol.signo.leao | Planeta no signo | Sol em Leão | longo
+Com o Sol em Leão, o Sol está em casa: há brilho, calor e generosidade. Você precisa criar, se expressar e ser reconhecido pelo que é de verdade. A força está no coração aberto e na lealdade; o aprendizado é brilhar sem depender do aplauso.
+@ combinacao.sol.signo.virgem | Planeta no signo | Sol em Virgem | longo
+Com o Sol em Virgem, a identidade se realiza no serviço e no aprimoramento. Você observa os detalhes, gosta do que é útil e bem-feito e encontra sentido em ajudar. A força está no discernimento; o aprendizado é aceitar a imperfeição, a sua e a dos outros.
+@ combinacao.sol.signo.libra | Planeta no signo | Sol em Libra | longo
+Com o Sol em Libra, a identidade se descobre na relação com o outro. Você busca harmonia, justiça e beleza, e tem talento para mediar e criar pontes. A força está na delicadeza e no senso de equilíbrio; o aprendizado é decidir sem esperar a aprovação de todos.
+@ combinacao.sol.signo.escorpiao | Planeta no signo | Sol em Escorpião | longo
+Com o Sol em Escorpião, a identidade é intensa e profunda. Você sente tudo por inteiro, enxerga o que está escondido e não se contenta com a superfície. A força está na capacidade de se transformar e renascer; o aprendizado é soltar o controle e confiar.
+@ combinacao.sol.signo.sagitario | Planeta no signo | Sol em Sagitário | longo
+Com o Sol em Sagitário, a identidade se expande pela busca de sentido. Você ama a liberdade, as viagens, o conhecimento e as grandes perguntas, e contagia com seu otimismo. A força está na fé na vida; o aprendizado é cumprir o que promete.
+@ combinacao.sol.signo.capricornio | Planeta no signo | Sol em Capricórnio | longo
+Com o Sol em Capricórnio, a identidade se constrói com responsabilidade e persistência. Você mira longe, respeita o tempo das coisas e sobe a montanha passo a passo. A força está na disciplina e na seriedade; o aprendizado é permitir-se leveza pelo caminho.
+@ combinacao.sol.signo.aquario | Planeta no signo | Sol em Aquário | longo
+Com o Sol em Aquário, a identidade se afirma pela originalidade. Você pensa à frente, valoriza a liberdade e se importa com o coletivo, os amigos e as causas. A força está na visão e na independência; o aprendizado é unir a cabeça ao coração.
+@ combinacao.sol.signo.peixes | Planeta no signo | Sol em Peixes | longo
+Com o Sol em Peixes, a identidade é sensível, compassiva e imaginativa. Você sente o que os outros sentem, tem intuição aguçada e uma ligação natural com o sagrado e com a arte. A força está na empatia; o aprendizado é proteger as próprias fronteiras.
+@ combinacao.lua.signo.aries | Planeta no signo | Lua em Áries | longo
+Com a Lua em Áries, as emoções são rápidas, diretas e intensas. Você reage na hora, precisa de independência e se sente seguro quando pode agir. A raiva vem e vai depressa; o aprendizado é dar espaço também à vulnerabilidade.
+@ combinacao.lua.signo.touro | Planeta no signo | Lua em Touro | longo
+Com a Lua em Touro, a Lua está exaltada: as emoções são estáveis e buscam conforto. Você se sente seguro com rotina, boa comida, contato físico e coisas que duram. A força é a calma; o aprendizado é lidar com as mudanças sem se fechar.
+@ combinacao.lua.signo.gemeos | Planeta no signo | Lua em Gêmeos | longo
+Com a Lua em Gêmeos, as emoções passam pela palavra. Você precisa conversar para entender o que sente e se acalma com movimento, novidades e trocas. A força é a leveza; o aprendizado é sentir antes de explicar.
+@ combinacao.lua.signo.cancer | Planeta no signo | Lua em Câncer | longo
+Com a Lua em Câncer, a Lua está em casa: a sensibilidade é profunda e o instinto de cuidar, forte. Você precisa de um ninho, de pertencimento e de memória afetiva. A força é o acolhimento; o aprendizado é não se fechar na concha quando se magoa.
+@ combinacao.lua.signo.leao | Planeta no signo | Lua em Leão | longo
+Com a Lua em Leão, as emoções são calorosas, generosas e expressivas. Você precisa se sentir amado, admirado e livre para criar. A força é a alegria de viver; o aprendizado é não depender do reconhecimento para se sentir seguro.
+@ combinacao.lua.signo.virgem | Planeta no signo | Lua em Virgem | longo
+Com a Lua em Virgem, as emoções buscam ordem e utilidade. Você se sente seguro quando tudo está em seu lugar e demonstra amor cuidando e servindo. A força é a dedicação; o aprendizado é calar a autocrítica e acolher o que sente.
+@ combinacao.lua.signo.libra | Planeta no signo | Lua em Libra | longo
+Com a Lua em Libra, as emoções pedem harmonia e companhia. Você se sente bem em ambientes bonitos e relações equilibradas, e sofre com o conflito. A força é a gentileza; o aprendizado é reconhecer as próprias necessidades, e não só as do outro.
+@ combinacao.lua.signo.escorpiao | Planeta no signo | Lua em Escorpião | longo
+Com a Lua em Escorpião, as emoções são intensas, profundas e reservadas. Você sente tudo por inteiro, precisa de lealdade total e guarda o que é íntimo. A força é a capacidade de regeneração; o aprendizado é perdoar e soltar o que já passou.
+@ combinacao.lua.signo.sagitario | Planeta no signo | Lua em Sagitário | longo
+Com a Lua em Sagitário, as emoções pedem espaço e horizonte. Você se sente seguro quando tem liberdade, aventura e algo em que acreditar. A força é o otimismo; o aprendizado é ficar presente quando a emoção pesa, em vez de fugir para longe.
+@ combinacao.lua.signo.capricornio | Planeta no signo | Lua em Capricórnio | longo
+Com a Lua em Capricórnio, as emoções são contidas e responsáveis. Você se sente seguro com estrutura, metas e controle da situação, e às vezes custa a mostrar o que sente. A força é a firmeza; o aprendizado é permitir-se ser cuidado.
+@ combinacao.lua.signo.aquario | Planeta no signo | Lua em Aquário | longo
+Com a Lua em Aquário, as emoções passam pela mente e pela liberdade. Você precisa de espaço, de amigos e de ser aceito como é. A força é a abertura ao diferente; o aprendizado é aproximar-se da própria intimidade sem se distanciar.
+@ combinacao.lua.signo.peixes | Planeta no signo | Lua em Peixes | longo
+Com a Lua em Peixes, as emoções são sensíveis, empáticas e permeáveis. Você absorve o clima à sua volta, sonha muito e tem forte intuição. A força é a compaixão; o aprendizado é cuidar das fronteiras para não se perder no que é do outro.
+@ combinacao.mercurio.signo.aries | Planeta no signo | Mercúrio em Áries | longo
+Com Mercúrio em Áries, a mente é rápida, direta e competitiva. Você fala o que pensa, decide depressa e gosta de debater. A força é a franqueza; o aprendizado é escutar até o fim antes de responder.
+@ combinacao.mercurio.signo.touro | Planeta no signo | Mercúrio em Touro | longo
+Com Mercúrio em Touro, a mente é prática, paciente e concreta. Você aprende no seu tempo e, uma vez aprendido, não esquece. A força é o bom senso; o aprendizado é abrir-se a ideias novas sem teimosia.
+@ combinacao.mercurio.signo.gemeos | Planeta no signo | Mercúrio em Gêmeos | longo
+Com Mercúrio em Gêmeos, Mercúrio está em casa: a mente é ágil, curiosa e comunicativa. Você aprende de tudo um pouco, escreve, fala e conecta ideias com facilidade. A força é a versatilidade; o aprendizado é concentrar-se.
+@ combinacao.mercurio.signo.cancer | Planeta no signo | Mercúrio em Câncer | longo
+Com Mercúrio em Câncer, a mente é guiada pela emoção e pela memória. Você lembra de detalhes afetivos, pensa com o coração e comunica com delicadeza. A força é a intuição; o aprendizado é separar fatos de sentimentos quando é preciso.
+@ combinacao.mercurio.signo.leao | Planeta no signo | Mercúrio em Leão | longo
+Com Mercúrio em Leão, a mente é criativa, segura e expressiva. Você fala com entusiasmo, gosta de contar histórias e convence pela convicção. A força é a presença; o aprendizado é aceitar outros pontos de vista.
+@ combinacao.mercurio.signo.virgem | Planeta no signo | Mercúrio em Virgem | longo
+Com Mercúrio em Virgem, Mercúrio está em casa: a mente é analítica, precisa e organizada. Você percebe erros, detalhes e soluções práticas. A força é o discernimento; o aprendizado é não se perder na preocupação.
+@ combinacao.mercurio.signo.libra | Planeta no signo | Mercúrio em Libra | longo
+Com Mercúrio em Libra, a mente busca equilíbrio e diálogo. Você pondera os dois lados, fala com diplomacia e tem bom gosto nas palavras. A força é a mediação; o aprendizado é decidir sem adiar indefinidamente.
+@ combinacao.mercurio.signo.escorpiao | Planeta no signo | Mercúrio em Escorpião | longo
+Com Mercúrio em Escorpião, a mente é investigativa e penetrante. Você lê entrelinhas, pesquisa a fundo e guarda segredos. A força é a perspicácia; o aprendizado é usar a palavra para curar, e não para ferir.
+@ combinacao.mercurio.signo.sagitario | Planeta no signo | Mercúrio em Sagitário | longo
+Com Mercúrio em Sagitário, a mente é ampla, filosófica e entusiasmada. Você pensa no sentido das coisas, gosta de ensinar e de aprender línguas e culturas. A força é a visão; o aprendizado é cuidar dos detalhes.
+@ combinacao.mercurio.signo.capricornio | Planeta no signo | Mercúrio em Capricórnio | longo
+Com Mercúrio em Capricórnio, a mente é estruturada, realista e estratégica. Você pensa a longo prazo, fala com objetividade e planeja bem. A força é a seriedade; o aprendizado é dar lugar ao humor e à imaginação.
+@ combinacao.mercurio.signo.aquario | Planeta no signo | Mercúrio em Aquário | longo
+Com Mercúrio em Aquário, a mente é original, inventiva e independente. Você tem ideias à frente do seu tempo e gosta de discutir o coletivo. A força é a inovação; o aprendizado é não se fechar nas próprias certezas.
+@ combinacao.mercurio.signo.peixes | Planeta no signo | Mercúrio em Peixes | longo
+Com Mercúrio em Peixes, a mente é intuitiva, poética e imaginativa. Você pensa por imagens e sensações e capta o que não foi dito. A força é a sensibilidade; o aprendizado é dar forma clara ao que intui.
+@ combinacao.venus.signo.aries | Planeta no signo | Vênus em Áries | longo
+Com Vênus em Áries, o amor é ardente, direto e espontâneo. Você se encanta pela conquista e gosta de quem tem iniciativa. A força é a paixão; o aprendizado é cultivar o amor depois que o desafio passa.
+@ combinacao.venus.signo.touro | Planeta no signo | Vênus em Touro | longo
+Com Vênus em Touro, Vênus está em casa: o amor é sensual, fiel e estável. Você aprecia o toque, o conforto, a boa mesa e o que é belo e duradouro. A força é a constância; o aprendizado é amar sem possessividade.
+@ combinacao.venus.signo.gemeos | Planeta no signo | Vênus em Gêmeos | longo
+Com Vênus em Gêmeos, o amor nasce da conversa e da leveza. Você se encanta pela inteligência e pela graça e precisa de variedade e diálogo. A força é o charme; o aprendizado é aprofundar os vínculos.
+@ combinacao.venus.signo.cancer | Planeta no signo | Vênus em Câncer | longo
+Com Vênus em Câncer, o amor é terno, protetor e ligado ao lar. Você ama cuidando e precisa de segurança emocional para se entregar. A força é a dedicação; o aprendizado é não amar a partir da carência.
+@ combinacao.venus.signo.leao | Planeta no signo | Vênus em Leão | longo
+Com Vênus em Leão, o amor é generoso, teatral e caloroso. Você gosta de admirar e ser admirado e de viver o romance com brilho. A força é a lealdade; o aprendizado é amar sem precisar de plateia.
+@ combinacao.venus.signo.virgem | Planeta no signo | Vênus em Virgem | longo
+Com Vênus em Virgem, o amor se mostra nos gestos práticos e no cuidado. Você é discreto, atento e exigente com o que valoriza. A força é a dedicação; o aprendizado é aceitar a imperfeição do outro, e a sua.
+@ combinacao.venus.signo.libra | Planeta no signo | Vênus em Libra | longo
+Com Vênus em Libra, Vênus está em casa: o amor busca harmonia, parceria e beleza. Você tem graça, charme e senso estético. A força é a capacidade de unir; o aprendizado é não abrir mão de si para agradar.
+@ combinacao.venus.signo.escorpiao | Planeta no signo | Vênus em Escorpião | longo
+Com Vênus em Escorpião, o amor é intenso, magnético e total. Você quer fusão profunda e lealdade absoluta. A força é a entrega; o aprendizado é lidar com o ciúme e confiar.
+@ combinacao.venus.signo.sagitario | Planeta no signo | Vênus em Sagitário | longo
+Com Vênus em Sagitário, o amor é livre, alegre e aventureiro. Você se encanta por quem amplia seus horizontes e compartilha ideais. A força é o entusiasmo; o aprendizado é conciliar liberdade e compromisso.
+@ combinacao.venus.signo.capricornio | Planeta no signo | Vênus em Capricórnio | longo
+Com Vênus em Capricórnio, o amor é sério, leal e construído com o tempo. Você valoriza a estabilidade, a maturidade e o compromisso. A força é a solidez; o aprendizado é mostrar a ternura que guarda.
+@ combinacao.venus.signo.aquario | Planeta no signo | Vênus em Aquário | longo
+Com Vênus em Aquário, o amor pede amizade e liberdade. Você se encanta pelo diferente e valoriza relações de igual para igual. A força é a abertura; o aprendizado é permitir a intimidade emocional.
+@ combinacao.venus.signo.peixes | Planeta no signo | Vênus em Peixes | longo
+Com Vênus em Peixes, Vênus está exaltada: o amor é romântico, compassivo e idealista. Você se doa com facilidade e sente o amor como algo quase espiritual. A força é a ternura; o aprendizado é ver o outro como ele é.
+@ combinacao.marte.signo.aries | Planeta no signo | Marte em Áries | longo
+Com Marte em Áries, Marte está em casa: a ação é rápida, corajosa e direta. Você vai atrás do que quer sem rodeios e se acende diante de desafios. A força é a iniciativa; o aprendizado é a paciência e o controle da impulsividade.
+@ combinacao.marte.signo.touro | Planeta no signo | Marte em Touro | longo
+Com Marte em Touro, a ação é lenta, firme e persistente. Você demora a se mover, mas, quando decide, vai até o fim. A força é a resistência; o aprendizado é não se apegar à teimosia e à raiva guardada.
+@ combinacao.marte.signo.gemeos | Planeta no signo | Marte em Gêmeos | longo
+Com Marte em Gêmeos, a ação passa pela palavra e pela agilidade. Você luta com argumentos, faz várias coisas ao mesmo tempo e se move pela curiosidade. A força é a versatilidade; o aprendizado é terminar o que começa.
+@ combinacao.marte.signo.cancer | Planeta no signo | Marte em Câncer | longo
+Com Marte em Câncer, a ação é guiada pela emoção e pela proteção dos seus. Você luta melhor por quem ama do que por si e pode agir de forma indireta. A força é a defesa do que é caro; o aprendizado é expressar a raiva sem mágoa guardada.
+@ combinacao.marte.signo.leao | Planeta no signo | Marte em Leão | longo
+Com Marte em Leão, a ação é confiante, dramática e generosa. Você age com o coração, gosta de liderar e de ser visto em ação. A força é o entusiasmo criativo; o aprendizado é lidar com o orgulho ferido.
+@ combinacao.marte.signo.virgem | Planeta no signo | Marte em Virgem | longo
+Com Marte em Virgem, a ação é precisa, metódica e eficiente. Você trabalha com afinco e se dedica a fazer bem-feito. A força é a competência; o aprendizado é não gastar energia em críticas e excesso de controle.
+@ combinacao.marte.signo.libra | Planeta no signo | Marte em Libra | longo
+Com Marte em Libra, a ação busca o equilíbrio e a parceria. Você prefere negociar a brigar e age melhor acompanhado. A força é a diplomacia; o aprendizado é assumir o próprio desejo e enfrentar o conflito quando é necessário.
+@ combinacao.marte.signo.escorpiao | Planeta no signo | Marte em Escorpião | longo
+Com Marte em Escorpião, a ação é intensa, estratégica e determinada. Você vai fundo, não desiste e tem enorme força interior. A força é a capacidade de transformar; o aprendizado é não agir pela vingança ou pelo controle.
+@ combinacao.marte.signo.sagitario | Planeta no signo | Marte em Sagitário | longo
+Com Marte em Sagitário, a ação é entusiasmada, aventureira e movida por ideais. Você luta pelo que acredita e precisa de espaço para se mover. A força é a fé no caminho; o aprendizado é a constância e o cuidado com os excessos.
+@ combinacao.marte.signo.capricornio | Planeta no signo | Marte em Capricórnio | longo
+Com Marte em Capricórnio, Marte está exaltado: a ação é disciplinada, ambiciosa e eficaz. Você sabe esperar a hora certa e constrói com persistência. A força é a determinação; o aprendizado é não endurecer pelo caminho.
+@ combinacao.marte.signo.aquario | Planeta no signo | Marte em Aquário | longo
+Com Marte em Aquário, a ação é independente, original e voltada ao coletivo. Você luta por causas, por liberdade e por mudanças. A força é a inovação; o aprendizado é ouvir antes de romper.
+@ combinacao.marte.signo.peixes | Planeta no signo | Marte em Peixes | longo
+Com Marte em Peixes, a ação é intuitiva, sensível e às vezes difusa. Você age por inspiração e pela compaixão. A força é a capacidade de lutar pelos outros; o aprendizado é dar direção clara à própria energia.
+@ combinacao.jupiter.signo.aries | Planeta no signo | Júpiter em Áries | longo
+Com Júpiter em Áries, a expansão vem pela iniciativa e pela coragem. Você cresce quando se lança em algo novo e confia no próprio impulso. A força é o entusiasmo pioneiro; o aprendizado é não exagerar na pressa.
+@ combinacao.jupiter.signo.touro | Planeta no signo | Júpiter em Touro | longo
+Com Júpiter em Touro, a expansão vem pela estabilidade e pelos recursos. Você tende a prosperar com paciência e a valorizar os prazeres simples. A força é a abundância construída; o aprendizado é não se acomodar no excesso.
+@ combinacao.jupiter.signo.gemeos | Planeta no signo | Júpiter em Gêmeos | longo
+Com Júpiter em Gêmeos, a expansão vem pelo conhecimento e pela comunicação. Você cresce aprendendo, ensinando, escrevendo e se conectando. A força é a curiosidade; o aprendizado é buscar profundidade, além da quantidade.
+@ combinacao.jupiter.signo.cancer | Planeta no signo | Júpiter em Câncer | longo
+Com Júpiter em Câncer, Júpiter está exaltado: a expansão vem pelo cuidado, pela família e pela memória. Você tem generosidade afetiva e sabe acolher. A força é a proteção; o aprendizado é não superproteger.
+@ combinacao.jupiter.signo.leao | Planeta no signo | Júpiter em Leão | longo
+Com Júpiter em Leão, a expansão vem pela criatividade e pela expressão. Você é generoso, magnânimo e inspira os outros. A força é a confiança; o aprendizado é a humildade.
+@ combinacao.jupiter.signo.virgem | Planeta no signo | Júpiter em Virgem | longo
+Com Júpiter em Virgem, a expansão vem pelo trabalho bem-feito e pelo serviço. Você cresce aprimorando, organizando e sendo útil. A força é o método; o aprendizado é não se perder nos detalhes.
+@ combinacao.jupiter.signo.libra | Planeta no signo | Júpiter em Libra | longo
+Com Júpiter em Libra, a expansão vem pelas relações e pela justiça. Você cresce em parcerias e tem senso de equilíbrio e de beleza. A força é a cooperação; o aprendizado é decidir por si.
+@ combinacao.jupiter.signo.escorpiao | Planeta no signo | Júpiter em Escorpião | longo
+Com Júpiter em Escorpião, a expansão vem pela profundidade e pela transformação. Você cresce enfrentando crises e investigando mistérios. A força é a capacidade de regenerar; o aprendizado é usar o poder com ética.
+@ combinacao.jupiter.signo.sagitario | Planeta no signo | Júpiter em Sagitário | longo
+Com Júpiter em Sagitário, Júpiter está em casa: a expansão vem pela fé, pelas viagens e pela filosofia. Você tem otimismo e sede de sentido. A força é a visão; o aprendizado é o excesso de promessas.
+@ combinacao.jupiter.signo.capricornio | Planeta no signo | Júpiter em Capricórnio | longo
+Com Júpiter em Capricórnio, a expansão vem pela disciplina e pela estrutura. Você cresce devagar, com responsabilidade e mérito. A força é a solidez; o aprendizado é não restringir demais a própria fé.
+@ combinacao.jupiter.signo.aquario | Planeta no signo | Júpiter em Aquário | longo
+Com Júpiter em Aquário, a expansão vem pelo coletivo e pelas ideias novas. Você cresce com amigos, grupos e causas humanitárias. A força é a visão de futuro; o aprendizado é aterrar os ideais.
+@ combinacao.jupiter.signo.peixes | Planeta no signo | Júpiter em Peixes | longo
+Com Júpiter em Peixes, Júpiter está em casa: a expansão vem pela compaixão, pela espiritualidade e pela imaginação. Você tem fé e generosidade. A força é a empatia; o aprendizado é discernir para não se dispersar.
+@ combinacao.saturno.signo.aries | Planeta no signo | Saturno em Áries | longo
+Com Saturno em Áries, a vida pede aprender a agir com maturidade. Pode haver insegurança para tomar iniciativa ou impaciência com os limites. Com o tempo, nasce uma coragem firme e bem pensada.
+@ combinacao.saturno.signo.touro | Planeta no signo | Saturno em Touro | longo
+Com Saturno em Touro, a vida pede construir segurança material com esforço. Pode haver medo da falta ou apego excessivo. Com o tempo, vem a capacidade de criar bases sólidas e duradouras.
+@ combinacao.saturno.signo.gemeos | Planeta no signo | Saturno em Gêmeos | longo
+Com Saturno em Gêmeos, a vida pede seriedade no pensamento e na comunicação. Pode haver insegurança para falar ou estudar. Com o tempo, a mente fica profunda, precisa e confiável.
+@ combinacao.saturno.signo.cancer | Planeta no signo | Saturno em Câncer | longo
+Com Saturno em Câncer, a vida pede amadurecer a relação com as emoções e a família. Pode haver dificuldade de se mostrar vulnerável. Com o tempo, nasce a capacidade de dar e receber cuidado com firmeza.
+@ combinacao.saturno.signo.leao | Planeta no signo | Saturno em Leão | longo
+Com Saturno em Leão, a vida pede amadurecer a autoexpressão. Pode haver medo de se mostrar ou necessidade de aprovação. Com o tempo, vem uma autoridade criativa verdadeira.
+@ combinacao.saturno.signo.virgem | Planeta no signo | Saturno em Virgem | longo
+Com Saturno em Virgem, a vida pede responsabilidade no trabalho e na saúde. Pode haver perfeccionismo e autocrítica. Com o tempo, nasce uma competência rara e o dom de servir bem.
+@ combinacao.saturno.signo.libra | Planeta no signo | Saturno em Libra | longo
+Com Saturno em Libra, Saturno está exaltado: a vida pede maturidade nas relações e senso de justiça. Os compromissos são levados a sério. Com o tempo, vem a capacidade de construir parcerias justas e duradouras.
+@ combinacao.saturno.signo.escorpiao | Planeta no signo | Saturno em Escorpião | longo
+Com Saturno em Escorpião, a vida pede enfrentar medos profundos e lidar com o poder. Pode haver controle ou dificuldade de confiar. Com o tempo, nasce uma força interior capaz de atravessar crises.
+@ combinacao.saturno.signo.sagitario | Planeta no signo | Saturno em Sagitário | longo
+Com Saturno em Sagitário, a vida pede dar estrutura às crenças. Pode haver dúvida ou rigidez de pensamento. Com o tempo, vem uma sabedoria prática e uma fé testada pela experiência.
+@ combinacao.saturno.signo.capricornio | Planeta no signo | Saturno em Capricórnio | longo
+Com Saturno em Capricórnio, Saturno está em casa: a vida pede disciplina, ambição e responsabilidade. Há capacidade de trabalho e paciência. O aprendizado é não carregar o mundo nas costas.
+@ combinacao.saturno.signo.aquario | Planeta no signo | Saturno em Aquário | longo
+Com Saturno em Aquário, Saturno está em casa: a vida pede responsabilidade com o coletivo. Há capacidade de organizar ideias e grupos. O aprendizado é conciliar a liberdade com a estrutura.
+@ combinacao.saturno.signo.peixes | Planeta no signo | Saturno em Peixes | longo
+Com Saturno em Peixes, a vida pede dar forma à sensibilidade e à espiritualidade. Pode haver medo do caos ou de se perder. Com o tempo, nasce uma compaixão firme e uma fé disciplinada.
+@ combinacao.urano.signo.aries | Planeta no signo | Urano em Áries | longo
+Com Urano em Áries, a sua geração traz o impulso de romper e começar do zero. Em você, há espírito pioneiro e necessidade de independência. A mudança vem de forma súbita e corajosa.
+@ combinacao.urano.signo.touro | Planeta no signo | Urano em Touro | longo
+Com Urano em Touro, a sua geração revoluciona a relação com o dinheiro, o corpo e a natureza. Em você, há mudanças nos valores e na segurança material. O novo pede raízes.
+@ combinacao.urano.signo.gemeos | Planeta no signo | Urano em Gêmeos | longo
+Com Urano em Gêmeos, a sua geração revoluciona a comunicação e a informação. Em você, há uma mente inventiva, rápida e inquieta. O novo chega pelas ideias.
+@ combinacao.urano.signo.cancer | Planeta no signo | Urano em Câncer | longo
+Com Urano em Câncer, a sua geração transforma a família e o lar. Em você, há necessidade de liberdade dentro dos laços afetivos. O novo nasce no modo de pertencer.
+@ combinacao.urano.signo.leao | Planeta no signo | Urano em Leão | longo
+Com Urano em Leão, a sua geração revoluciona a expressão e a criatividade. Em você, há o desejo de ser autêntico, mesmo que isso surpreenda. O novo nasce da autoexpressão.
+@ combinacao.urano.signo.virgem | Planeta no signo | Urano em Virgem | longo
+Com Urano em Virgem, a sua geração revoluciona o trabalho, a saúde e a técnica. Em você, há talento para inovar métodos. O novo nasce no cotidiano.
+@ combinacao.urano.signo.libra | Planeta no signo | Urano em Libra | longo
+Com Urano em Libra, a sua geração transforma as relações e os acordos. Em você, há necessidade de liberdade na parceria. O novo nasce no modo de se relacionar.
+@ combinacao.urano.signo.escorpiao | Planeta no signo | Urano em Escorpião | longo
+Com Urano em Escorpião, a sua geração revoluciona os tabus, a sexualidade e o poder. Em você, há intensidade e coragem para mexer no que está escondido. O novo nasce da transformação profunda.
+@ combinacao.urano.signo.sagitario | Planeta no signo | Urano em Sagitário | longo
+Com Urano em Sagitário, a sua geração revoluciona as crenças, as viagens e o saber. Em você, há sede de liberdade de pensamento. O novo nasce de horizontes que se abrem.
+@ combinacao.urano.signo.capricornio | Planeta no signo | Urano em Capricórnio | longo
+Com Urano em Capricórnio, a sua geração transforma as estruturas e as instituições. Em você, há vontade de reformar o que está estabelecido. O novo nasce de dentro do sistema.
+@ combinacao.urano.signo.aquario | Planeta no signo | Urano em Aquário | longo
+Com Urano em Aquário, Urano está em casa: a sua geração traz a revolução tecnológica e coletiva. Em você, há originalidade e visão de futuro. O novo nasce das redes e da comunidade.
+@ combinacao.urano.signo.peixes | Planeta no signo | Urano em Peixes | longo
+Com Urano em Peixes, a sua geração revoluciona a espiritualidade e a arte. Em você, há intuição aguçada e imaginação inovadora. O novo nasce do invisível.
+@ combinacao.netuno.signo.aries | Planeta no signo | Netuno em Áries | longo
+Com Netuno em Áries, a sua geração sonha com coragem e com novos começos. Em você, há idealismo ligado à ação e à identidade.
+@ combinacao.netuno.signo.touro | Planeta no signo | Netuno em Touro | longo
+Com Netuno em Touro, a sua geração idealiza a natureza, a beleza e a matéria. Em você, há sensibilidade para o que é concreto e belo.
+@ combinacao.netuno.signo.gemeos | Planeta no signo | Netuno em Gêmeos | longo
+Com Netuno em Gêmeos, a sua geração sonha pela palavra e pela informação. Em você, há imaginação ligada à comunicação e às ideias.
+@ combinacao.netuno.signo.cancer | Planeta no signo | Netuno em Câncer | longo
+Com Netuno em Câncer, a sua geração idealiza o lar, a pátria e a família. Em você, há sensibilidade afetiva e saudade do que acolhe.
+@ combinacao.netuno.signo.leao | Planeta no signo | Netuno em Leão | longo
+Com Netuno em Leão, a sua geração sonha com o amor romântico, a arte e o brilho. Em você, há idealismo na criação e no amor.
+@ combinacao.netuno.signo.virgem | Planeta no signo | Netuno em Virgem | longo
+Com Netuno em Virgem, a sua geração busca o sagrado no serviço e na saúde. Em você, há sensibilidade para cuidar e curar.
+@ combinacao.netuno.signo.libra | Planeta no signo | Netuno em Libra | longo
+Com Netuno em Libra, a sua geração idealiza o amor, a paz e a harmonia. Em você, há sensibilidade estética e sonho de relações ideais.
+@ combinacao.netuno.signo.escorpiao | Planeta no signo | Netuno em Escorpião | longo
+Com Netuno em Escorpião, a sua geração mergulha nos mistérios, na sexualidade e no oculto. Em você, há intuição profunda e fascínio pelo que está oculto.
+@ combinacao.netuno.signo.sagitario | Planeta no signo | Netuno em Sagitário | longo
+Com Netuno em Sagitário, a sua geração sonha com a fé, as viagens e as filosofias do mundo. Em você, há uma busca espiritual ampla e livre.
+@ combinacao.netuno.signo.capricornio | Planeta no signo | Netuno em Capricórnio | longo
+Com Netuno em Capricórnio, a sua geração busca dar forma aos sonhos e dissolve estruturas antigas. Em você, há idealismo prático e desconfiança das instituições.
+@ combinacao.netuno.signo.aquario | Planeta no signo | Netuno em Aquário | longo
+Com Netuno em Aquário, a sua geração sonha com a fraternidade e a tecnologia. Em você, há idealismo coletivo e espiritualidade em rede.
+@ combinacao.netuno.signo.peixes | Planeta no signo | Netuno em Peixes | longo
+Com Netuno em Peixes, Netuno está em casa: a sua geração é sensível, mística e compassiva. Em você, há intuição, arte e uma ligação forte com o invisível.
+@ combinacao.plutao.signo.aries | Planeta no signo | Plutão em Áries | longo
+Com Plutão em Áries, a sua geração transforma pela coragem e pela afirmação de si. Em você, há uma força de renascimento ligada à identidade.
+@ combinacao.plutao.signo.touro | Planeta no signo | Plutão em Touro | longo
+Com Plutão em Touro, a sua geração transforma a relação com os recursos, o corpo e a terra. Em você, há poder de regeneração ligado aos valores.
+@ combinacao.plutao.signo.gemeos | Planeta no signo | Plutão em Gêmeos | longo
+Com Plutão em Gêmeos, a sua geração transforma a palavra e o pensamento. Em você, há uma mente capaz de ir ao fundo das coisas.
+@ combinacao.plutao.signo.cancer | Planeta no signo | Plutão em Câncer | longo
+Com Plutão em Câncer, a sua geração transforma a família, a pátria e as raízes. Em você, há emoções intensas e poder de reconstruir o lar.
+@ combinacao.plutao.signo.leao | Planeta no signo | Plutão em Leão | longo
+Com Plutão em Leão, a sua geração transforma a autoexpressão e o poder pessoal. Em você, há uma vontade forte de criar e de se afirmar.
+@ combinacao.plutao.signo.virgem | Planeta no signo | Plutão em Virgem | longo
+Com Plutão em Virgem, a sua geração transforma o trabalho, a saúde e a técnica. Em você, há poder de regenerar por meio do método e do serviço.
+@ combinacao.plutao.signo.libra | Planeta no signo | Plutão em Libra | longo
+Com Plutão em Libra, a sua geração transforma as relações, o casamento e a justiça. Em você, há intensidade nas parcerias e desejo de equilíbrio verdadeiro.
+@ combinacao.plutao.signo.escorpiao | Planeta no signo | Plutão em Escorpião | longo
+Com Plutão em Escorpião, Plutão está em casa: a sua geração transforma os tabus, o sexo, a morte e o poder. Em você, há uma intensidade profunda e a capacidade de renascer.
+@ combinacao.plutao.signo.sagitario | Planeta no signo | Plutão em Sagitário | longo
+Com Plutão em Sagitário, a sua geração transforma as crenças, as religiões e a visão de mundo. Em você, há uma busca intensa por verdade e sentido.
+@ combinacao.plutao.signo.capricornio | Planeta no signo | Plutão em Capricórnio | longo
+Com Plutão em Capricórnio, a sua geração transforma as estruturas, os governos e as instituições. Em você, há poder de reconstruir com ambição e responsabilidade.
+@ combinacao.plutao.signo.aquario | Planeta no signo | Plutão em Aquário | longo
+Com Plutão em Aquário, a sua geração transforma o coletivo, a tecnologia e a ideia de liberdade. Em você, há força para mudar a forma como as pessoas se reúnem.
+@ combinacao.plutao.signo.peixes | Planeta no signo | Plutão em Peixes | longo
+Com Plutão em Peixes, a sua geração transforma a espiritualidade e o inconsciente coletivo. Em você, há uma sensibilidade intensa e um poder de cura sutil.
+@ combinacao.nodo-norte.signo.aries | Planeta no signo | Nodo Norte em Áries | longo
+Com o Nodo Norte em Áries, o caminho de crescimento é aprender a se afirmar, a tomar a iniciativa e a confiar em si. A alma vem de muito viver para o outro; agora pede coragem para escolher o próprio rumo.
+@ combinacao.nodo-norte.signo.touro | Planeta no signo | Nodo Norte em Touro | longo
+Com o Nodo Norte em Touro, o caminho de crescimento é construir estabilidade, simplicidade e valores próprios. A alma vem de crises e intensidades; agora pede calma, presença no corpo e confiança no que é concreto.
+@ combinacao.nodo-norte.signo.gemeos | Planeta no signo | Nodo Norte em Gêmeos | longo
+Com o Nodo Norte em Gêmeos, o caminho de crescimento é a curiosidade, a escuta e a troca. A alma vem de grandes certezas; agora pede perguntar, aprender com o próximo e aceitar que há muitas verdades.
+@ combinacao.nodo-norte.signo.cancer | Planeta no signo | Nodo Norte em Câncer | longo
+Com o Nodo Norte em Câncer, o caminho de crescimento é o cuidado, a intimidade e o lar. A alma vem de muito dever e ambição; agora pede acolher as emoções e cultivar raízes.
+@ combinacao.nodo-norte.signo.leao | Planeta no signo | Nodo Norte em Leão | longo
+Com o Nodo Norte em Leão, o caminho de crescimento é a autoexpressão, a criatividade e a alegria. A alma vem de se diluir no grupo; agora pede ocupar o centro com o coração aberto.
+@ combinacao.nodo-norte.signo.virgem | Planeta no signo | Nodo Norte em Virgem | longo
+Com o Nodo Norte em Virgem, o caminho de crescimento é o serviço, a rotina e o cuidado com o corpo. A alma vem de sonhos e fugas; agora pede pés no chão, método e ação concreta.
+@ combinacao.nodo-norte.signo.libra | Planeta no signo | Nodo Norte em Libra | longo
+Com o Nodo Norte em Libra, o caminho de crescimento é a parceria, a escuta e a cooperação. A alma vem de muita independência; agora pede aprender a contar com o outro e a construir juntos.
+@ combinacao.nodo-norte.signo.escorpiao | Planeta no signo | Nodo Norte em Escorpião | longo
+Com o Nodo Norte em Escorpião, o caminho de crescimento é a entrega, a intimidade e a transformação. A alma vem do apego ao conforto; agora pede mergulhar fundo e deixar morrer o que precisa morrer.
+@ combinacao.nodo-norte.signo.sagitario | Planeta no signo | Nodo Norte em Sagitário | longo
+Com o Nodo Norte em Sagitário, o caminho de crescimento é a busca de sentido, a fé e os horizontes amplos. A alma vem de muita dispersão e informação; agora pede uma verdade própria e coragem para segui-la.
+@ combinacao.nodo-norte.signo.capricornio | Planeta no signo | Nodo Norte em Capricórnio | longo
+Com o Nodo Norte em Capricórnio, o caminho de crescimento é a responsabilidade, a maturidade e a realização no mundo. A alma vem do aconchego da família; agora pede assumir a própria autoridade.
+@ combinacao.nodo-norte.signo.aquario | Planeta no signo | Nodo Norte em Aquário | longo
+Com o Nodo Norte em Aquário, o caminho de crescimento é o coletivo, a amizade e a originalidade. A alma vem de buscar aplauso; agora pede servir a algo maior que o próprio brilho.
+@ combinacao.nodo-norte.signo.peixes | Planeta no signo | Nodo Norte em Peixes | longo
+Com o Nodo Norte em Peixes, o caminho de crescimento é a fé, a compaixão e a entrega ao fluxo da vida. A alma vem do controle e da crítica; agora pede confiar no invisível.
+@ combinacao.nodo-sul.signo.aries | Planeta no signo | Nodo Sul em Áries | longo
+Com o Nodo Sul em Áries, o que já é conhecido é a independência, a coragem e o agir sozinho. Esse talento nutre, mas pode virar impulsividade; o caminho é a parceria, em Libra.
+@ combinacao.nodo-sul.signo.touro | Planeta no signo | Nodo Sul em Touro | longo
+Com o Nodo Sul em Touro, o que já é conhecido é a estabilidade, o conforto e a posse. Esse talento nutre, mas pode virar apego; o caminho é a transformação, em Escorpião.
+@ combinacao.nodo-sul.signo.gemeos | Planeta no signo | Nodo Sul em Gêmeos | longo
+Com o Nodo Sul em Gêmeos, o que já é conhecido é a palavra, a curiosidade e a informação. Esse talento nutre, mas pode virar dispersão; o caminho é a sabedoria, em Sagitário.
+@ combinacao.nodo-sul.signo.cancer | Planeta no signo | Nodo Sul em Câncer | longo
+Com o Nodo Sul em Câncer, o que já é conhecido é o cuidado, a família e a memória. Esse talento nutre, mas pode virar dependência; o caminho é a realização no mundo, em Capricórnio.
+@ combinacao.nodo-sul.signo.leao | Planeta no signo | Nodo Sul em Leão | longo
+Com o Nodo Sul em Leão, o que já é conhecido é o brilho, a criatividade e o centro das atenções. Esse talento nutre, mas pode virar vaidade; o caminho é o coletivo, em Aquário.
+@ combinacao.nodo-sul.signo.virgem | Planeta no signo | Nodo Sul em Virgem | longo
+Com o Nodo Sul em Virgem, o que já é conhecido é o método, o serviço e a análise. Esse talento nutre, mas pode virar perfeccionismo; o caminho é a fé e a entrega, em Peixes.
+@ combinacao.nodo-sul.signo.libra | Planeta no signo | Nodo Sul em Libra | longo
+Com o Nodo Sul em Libra, o que já é conhecido é a diplomacia e a vida a dois. Esse talento nutre, mas pode virar dependência do outro; o caminho é a afirmação de si, em Áries.
+@ combinacao.nodo-sul.signo.escorpiao | Planeta no signo | Nodo Sul em Escorpião | longo
+Com o Nodo Sul em Escorpião, o que já é conhecido é a intensidade, as crises e o mergulho profundo. Esse talento nutre, mas pode virar drama; o caminho é a serenidade, em Touro.
+@ combinacao.nodo-sul.signo.sagitario | Planeta no signo | Nodo Sul em Sagitário | longo
+Com o Nodo Sul em Sagitário, o que já é conhecido é a fé, as certezas e a busca de longe. Esse talento nutre, mas pode virar dogmatismo; o caminho é a escuta e a curiosidade, em Gêmeos.
+@ combinacao.nodo-sul.signo.capricornio | Planeta no signo | Nodo Sul em Capricórnio | longo
+Com o Nodo Sul em Capricórnio, o que já é conhecido é a responsabilidade, o controle e a ambição. Esse talento nutre, mas pode virar rigidez; o caminho é a vida afetiva, em Câncer.
+@ combinacao.nodo-sul.signo.aquario | Planeta no signo | Nodo Sul em Aquário | longo
+Com o Nodo Sul em Aquário, o que já é conhecido é o grupo, as ideias e o distanciamento. Esse talento nutre, mas pode virar frieza; o caminho é a expressão do coração, em Leão.
+@ combinacao.nodo-sul.signo.peixes | Planeta no signo | Nodo Sul em Peixes | longo
+Com o Nodo Sul em Peixes, o que já é conhecido é a sensibilidade, a fé e o sonho. Esse talento nutre, mas pode virar fuga; o caminho é a ação concreta, em Virgem.
+@ combinacao.lilith.signo.aries | Planeta no signo | Lilith em Áries | longo
+Com Lilith em Áries, o lado selvagem é a autonomia e a recusa a obedecer. Há uma raiva antiga contra quem tenta controlar, e uma força enorme quando você assume o próprio desejo.
+@ combinacao.lilith.signo.touro | Planeta no signo | Lilith em Touro | longo
+Com Lilith em Touro, o lado selvagem está no corpo, no prazer e na posse. Pode haver tensão entre desejo e culpa; a força vem de reconhecer o próprio valor sem pedir licença.
+@ combinacao.lilith.signo.gemeos | Planeta no signo | Lilith em Gêmeos | longo
+Com Lilith em Gêmeos, o lado selvagem está na palavra. Há um impulso de dizer o que não se diz e de questionar tudo; a força vem de dar voz ao que foi calado.
+@ combinacao.lilith.signo.cancer | Planeta no signo | Lilith em Câncer | longo
+Com Lilith em Câncer, o lado selvagem toca a família e a maternidade. Pode haver feridas no acolhimento recebido; a força vem de nutrir a si mesmo com liberdade.
+@ combinacao.lilith.signo.leao | Planeta no signo | Lilith em Leão | longo
+Com Lilith em Leão, o lado selvagem quer brilhar sem pedir permissão. Pode haver medo de ser visto ou desejo de ser adorado; a força vem da expressão autêntica.
+@ combinacao.lilith.signo.virgem | Planeta no signo | Lilith em Virgem | longo
+Com Lilith em Virgem, o lado selvagem recusa a perfeição imposta. Pode haver autocrítica e controle do corpo; a força vem de servir sem se anular.
+@ combinacao.lilith.signo.libra | Planeta no signo | Lilith em Libra | longo
+Com Lilith em Libra, o lado selvagem questiona os pactos e as regras do amor. Pode haver tensão entre agradar e ser fiel a si; a força vem de relações sem máscaras.
+@ combinacao.lilith.signo.escorpiao | Planeta no signo | Lilith em Escorpião | longo
+Com Lilith em Escorpião, o lado selvagem é intenso, sexual e magnético. Há poder sobre o que é oculto; a força vem de não temer a própria profundidade.
+@ combinacao.lilith.signo.sagitario | Planeta no signo | Lilith em Sagitário | longo
+Com Lilith em Sagitário, o lado selvagem recusa dogmas e cercas. Pode haver revolta contra as crenças impostas; a força vem de uma fé livre e própria.
+@ combinacao.lilith.signo.capricornio | Planeta no signo | Lilith em Capricórnio | longo
+Com Lilith em Capricórnio, o lado selvagem desafia a autoridade e as hierarquias. Pode haver conflito com regras e figuras de poder; a força vem de construir a própria lei.
+@ combinacao.lilith.signo.aquario | Planeta no signo | Lilith em Aquário | longo
+Com Lilith em Aquário, o lado selvagem é rebelde e não cabe em padrões. Pode haver sensação de não pertencer; a força vem de assumir a diferença como dom.
+@ combinacao.lilith.signo.peixes | Planeta no signo | Lilith em Peixes | longo
+Com Lilith em Peixes, o lado selvagem está no místico e no sonho. Pode haver medo de se perder; a força vem de uma espiritualidade sem intermediários.
+@ combinacao.quiron.signo.aries | Planeta no signo | Quíron em Áries | longo
+Com Quíron em Áries, a ferida toca a identidade e o direito de existir. Pode haver insegurança para se afirmar; ao curá-la, você ajuda os outros a encontrar a própria coragem.
+@ combinacao.quiron.signo.touro | Planeta no signo | Quíron em Touro | longo
+Com Quíron em Touro, a ferida toca o valor próprio, o corpo e a segurança. Ao curá-la, você aprende e ensina a confiar na abundância e no próprio valor.
+@ combinacao.quiron.signo.gemeos | Planeta no signo | Quíron em Gêmeos | longo
+Com Quíron em Gêmeos, a ferida toca a comunicação e o aprendizado. Pode haver medo de não ser entendido; ao curá-la, você se torna uma voz que esclarece.
+@ combinacao.quiron.signo.cancer | Planeta no signo | Quíron em Câncer | longo
+Com Quíron em Câncer, a ferida toca a família, o lar e o acolhimento. Ao curá-la, você se torna capaz de acolher com profundidade quem se sente sem casa.
+@ combinacao.quiron.signo.leao | Planeta no signo | Quíron em Leão | longo
+Com Quíron em Leão, a ferida toca a autoexpressão e o reconhecimento. Ao curá-la, você ajuda os outros a brilhar e a criar sem medo.
+@ combinacao.quiron.signo.virgem | Planeta no signo | Quíron em Virgem | longo
+Com Quíron em Virgem, a ferida toca a saúde, o trabalho e a perfeição. Ao curá-la, você desenvolve dons de cuidado e de cura prática.
+@ combinacao.quiron.signo.libra | Planeta no signo | Quíron em Libra | longo
+Com Quíron em Libra, a ferida toca as relações e o sentimento de rejeição. Ao curá-la, você se torna um mediador capaz de curar vínculos.
+@ combinacao.quiron.signo.escorpiao | Planeta no signo | Quíron em Escorpião | longo
+Com Quíron em Escorpião, a ferida toca a confiança, a perda e a intimidade. Ao curá-la, você acompanha os outros nas suas crises e transformações.
+@ combinacao.quiron.signo.sagitario | Planeta no signo | Quíron em Sagitário | longo
+Com Quíron em Sagitário, a ferida toca a fé e o sentido da vida. Ao curá-la, você se torna um mestre que ajuda os outros a encontrar o próprio caminho.
+@ combinacao.quiron.signo.capricornio | Planeta no signo | Quíron em Capricórnio | longo
+Com Quíron em Capricórnio, a ferida toca a autoridade, o dever e o reconhecimento. Ao curá-la, você aprende a ser uma referência firme e humana.
+@ combinacao.quiron.signo.aquario | Planeta no signo | Quíron em Aquário | longo
+Com Quíron em Aquário, a ferida toca o pertencimento e a diferença. Ao curá-la, você ajuda os que se sentem à margem a encontrar o seu lugar.
+@ combinacao.quiron.signo.peixes | Planeta no signo | Quíron em Peixes | longo
+Com Quíron em Peixes, a ferida toca a sensibilidade e a espiritualidade. Ao curá-la, você desenvolve uma compaixão que cura e dons intuitivos.
+@ combinacao.ascendente.signo.aries | Planeta no signo | Ascendente em Áries | longo
+Com o Ascendente em Áries, você chega ao mundo com energia, franqueza e iniciativa. Passa a imagem de alguém corajoso e direto, que começa as coisas sem hesitar. O aprendizado é a paciência.
+@ combinacao.ascendente.signo.touro | Planeta no signo | Ascendente em Touro | longo
+Com o Ascendente em Touro, você chega ao mundo com calma, presença e firmeza. Passa a imagem de alguém confiável, sensorial e tranquilo. O aprendizado é a abertura à mudança.
+@ combinacao.ascendente.signo.gemeos | Planeta no signo | Ascendente em Gêmeos | longo
+Com o Ascendente em Gêmeos, você chega ao mundo com curiosidade, leveza e comunicação. Passa a imagem de alguém jovem, esperto e falante. O aprendizado é a constância.
+@ combinacao.ascendente.signo.cancer | Planeta no signo | Ascendente em Câncer | longo
+Com o Ascendente em Câncer, você chega ao mundo com sensibilidade e cuidado. Passa a imagem de alguém acolhedor, reservado no início e protetor. O aprendizado é não se esconder na concha.
+@ combinacao.ascendente.signo.leao | Planeta no signo | Ascendente em Leão | longo
+Com o Ascendente em Leão, você chega ao mundo com brilho, calor e presença. Passa a imagem de alguém confiante e generoso, que não passa despercebido. O aprendizado é a humildade.
+@ combinacao.ascendente.signo.virgem | Planeta no signo | Ascendente em Virgem | longo
+Com o Ascendente em Virgem, você chega ao mundo com discrição, atenção e eficiência. Passa a imagem de alguém organizado, prestativo e observador. O aprendizado é a confiança.
+@ combinacao.ascendente.signo.libra | Planeta no signo | Ascendente em Libra | longo
+Com o Ascendente em Libra, você chega ao mundo com charme, gentileza e senso estético. Passa a imagem de alguém agradável e diplomático. O aprendizado é a firmeza nas escolhas.
+@ combinacao.ascendente.signo.escorpiao | Planeta no signo | Ascendente em Escorpião | longo
+Com o Ascendente em Escorpião, você chega ao mundo com intensidade e magnetismo. Passa a imagem de alguém reservado, profundo e difícil de decifrar. O aprendizado é a confiança.
+@ combinacao.ascendente.signo.sagitario | Planeta no signo | Ascendente em Sagitário | longo
+Com o Ascendente em Sagitário, você chega ao mundo com entusiasmo, franqueza e sede de aventura. Passa a imagem de alguém otimista e livre. O aprendizado é o foco.
+@ combinacao.ascendente.signo.capricornio | Planeta no signo | Ascendente em Capricórnio | longo
+Com o Ascendente em Capricórnio, você chega ao mundo com seriedade, responsabilidade e reserva. Passa a imagem de alguém maduro e competente. O aprendizado é a leveza.
+@ combinacao.ascendente.signo.aquario | Planeta no signo | Ascendente em Aquário | longo
+Com o Ascendente em Aquário, você chega ao mundo com originalidade e independência. Passa a imagem de alguém diferente, amistoso e um pouco distante. O aprendizado é a proximidade.
+@ combinacao.ascendente.signo.peixes | Planeta no signo | Ascendente em Peixes | longo
+Com o Ascendente em Peixes, você chega ao mundo com doçura, sensibilidade e intuição. Passa a imagem de alguém sonhador e receptivo. O aprendizado é proteger as próprias fronteiras.
+@ combinacao.meio-do-ceu.signo.aries | Planeta no signo | Meio do Céu em Áries | longo
+Com o Meio do Céu em Áries, a vocação pede iniciativa, liderança e desafios. Você quer ser reconhecido pela coragem e pela capacidade de abrir caminhos.
+@ combinacao.meio-do-ceu.signo.touro | Planeta no signo | Meio do Céu em Touro | longo
+Com o Meio do Céu em Touro, a vocação pede estabilidade, beleza e resultados concretos. Você quer ser reconhecido pela solidez e pela constância.
+@ combinacao.meio-do-ceu.signo.gemeos | Planeta no signo | Meio do Céu em Gêmeos | longo
+Com o Meio do Céu em Gêmeos, a vocação pede comunicação, ensino e variedade. Você quer ser reconhecido pela inteligência e pela versatilidade.
+@ combinacao.meio-do-ceu.signo.cancer | Planeta no signo | Meio do Céu em Câncer | longo
+Com o Meio do Céu em Câncer, a vocação pede cuidado, acolhimento e ligação com as pessoas. Você quer ser reconhecido por nutrir e proteger.
+@ combinacao.meio-do-ceu.signo.leao | Planeta no signo | Meio do Céu em Leão | longo
+Com o Meio do Céu em Leão, a vocação pede criatividade, liderança e visibilidade. Você quer ser reconhecido pelo talento e pelo brilho próprio.
+@ combinacao.meio-do-ceu.signo.virgem | Planeta no signo | Meio do Céu em Virgem | longo
+Com o Meio do Céu em Virgem, a vocação pede serviço, técnica e aperfeiçoamento. Você quer ser reconhecido pela competência e pela utilidade.
+@ combinacao.meio-do-ceu.signo.libra | Planeta no signo | Meio do Céu em Libra | longo
+Com o Meio do Céu em Libra, a vocação pede harmonia, estética e trabalho em parceria. Você quer ser reconhecido pelo equilíbrio e pelo bom gosto.
+@ combinacao.meio-do-ceu.signo.escorpiao | Planeta no signo | Meio do Céu em Escorpião | longo
+Com o Meio do Céu em Escorpião, a vocação pede profundidade, investigação e transformação. Você quer ser reconhecido pelo poder de mudar as coisas por dentro.
+@ combinacao.meio-do-ceu.signo.sagitario | Planeta no signo | Meio do Céu em Sagitário | longo
+Com o Meio do Céu em Sagitário, a vocação pede ensino, viagens e busca de sentido. Você quer ser reconhecido pela visão e pela sabedoria.
+@ combinacao.meio-do-ceu.signo.capricornio | Planeta no signo | Meio do Céu em Capricórnio | longo
+Com o Meio do Céu em Capricórnio, a vocação pede responsabilidade, estrutura e ambição. Você quer ser reconhecido pela autoridade conquistada com esforço.
+@ combinacao.meio-do-ceu.signo.aquario | Planeta no signo | Meio do Céu em Aquário | longo
+Com o Meio do Céu em Aquário, a vocação pede inovação, coletivo e causas. Você quer ser reconhecido pela originalidade e pela contribuição ao grupo.
+@ combinacao.meio-do-ceu.signo.peixes | Planeta no signo | Meio do Céu em Peixes | longo
+Com o Meio do Céu em Peixes, a vocação pede sensibilidade, arte, espiritualidade ou cuidado. Você quer ser reconhecido pela inspiração e pela compaixão.
+@ combinacao.sol.casa.1 | Planeta na casa | Sol na casa 1 | longo
+Na casa 1, o Sol coloca você em evidência: a personalidade é marcante, há vitalidade e vontade de ser você mesmo diante de todos.
+@ combinacao.sol.casa.2 | Planeta na casa | Sol na casa 2 | longo
+Na casa 2, o Sol busca se realizar pelos recursos e pelos valores: construir segurança e reconhecer o próprio valor é parte da identidade.
+@ combinacao.sol.casa.3 | Planeta na casa | Sol na casa 3 | longo
+Na casa 3, o Sol brilha na comunicação, nos estudos e nas trocas do dia a dia; irmãos, vizinhos e a palavra ganham importância.
+@ combinacao.sol.casa.4 | Planeta na casa | Sol na casa 4 | longo
+Na casa 4, o Sol ilumina o lar, a família e as raízes: a identidade se constrói a partir da intimidade e da história de origem.
+@ combinacao.sol.casa.5 | Planeta na casa | Sol na casa 5 | longo
+Na casa 5, o Sol está à vontade: brilha na criatividade, no amor, no prazer e na relação com os filhos ou com o que você cria.
+@ combinacao.sol.casa.6 | Planeta na casa | Sol na casa 6 | longo
+Na casa 6, o Sol se realiza no trabalho, no serviço e no cuidado com a saúde; a rotina bem vivida dá sentido aos dias.
+@ combinacao.sol.casa.7 | Planeta na casa | Sol na casa 7 | longo
+Na casa 7, o Sol se encontra no outro: parcerias, casamento e alianças são o espelho onde você se descobre.
+@ combinacao.sol.casa.8 | Planeta na casa | Sol na casa 8 | longo
+Na casa 8, o Sol mergulha na intimidade, nas transformações e no que é partilhado; a vida pede renascimentos e profundidade.
+@ combinacao.sol.casa.9 | Planeta na casa | Sol na casa 9 | longo
+Na casa 9, o Sol se expande pelos estudos superiores, pelas viagens, pela fé e pela filosofia; a identidade busca sentido.
+@ combinacao.sol.casa.10 | Planeta na casa | Sol na casa 10 | longo
+Na casa 10, o Sol brilha na carreira e na vida pública: há desejo de realização, reconhecimento e de deixar uma marca.
+@ combinacao.sol.casa.11 | Planeta na casa | Sol na casa 11 | longo
+Na casa 11, o Sol se realiza com os amigos, os grupos e os projetos de futuro; a identidade cresce no coletivo.
+@ combinacao.sol.casa.12 | Planeta na casa | Sol na casa 12 | longo
+Na casa 12, o Sol brilha nos bastidores: há uma vida interior rica, ligação com o espiritual e talento para servir em silêncio.
+@ combinacao.lua.casa.1 | Planeta na casa | Lua na casa 1 | longo
+Na casa 1, a Lua deixa as emoções à mostra: você é sensível, receptivo e muda conforme o ambiente.
+@ combinacao.lua.casa.2 | Planeta na casa | Lua na casa 2 | longo
+Na casa 2, a Lua liga a segurança emocional aos recursos materiais; a renda e os bens podem oscilar com as fases da vida.
+@ combinacao.lua.casa.3 | Planeta na casa | Lua na casa 3 | longo
+Na casa 3, a Lua se expressa pela conversa e pelos laços próximos; a mente é sensível e a memória, afetiva.
+@ combinacao.lua.casa.4 | Planeta na casa | Lua na casa 4 | longo
+Na casa 4, a Lua está em seu lugar: o lar, a família e as raízes são a fonte da segurança e do bem-estar.
+@ combinacao.lua.casa.5 | Planeta na casa | Lua na casa 5 | longo
+Na casa 5, a Lua encontra conforto na criação, no lazer e nos afetos; há ternura com as crianças e com o que se cria.
+@ combinacao.lua.casa.6 | Planeta na casa | Lua na casa 6 | longo
+Na casa 6, a Lua liga o bem-estar à rotina e ao cuidado; as emoções se refletem no corpo e no trabalho.
+@ combinacao.lua.casa.7 | Planeta na casa | Lua na casa 7 | longo
+Na casa 7, a Lua busca segurança na parceria; você precisa de companhia e cuida das relações com dedicação.
+@ combinacao.lua.casa.8 | Planeta na casa | Lua na casa 8 | longo
+Na casa 8, a Lua vive emoções profundas e intensas, ligadas à intimidade, às perdas e às transformações.
+@ combinacao.lua.casa.9 | Planeta na casa | Lua na casa 9 | longo
+Na casa 9, a Lua encontra conforto nas viagens, nos estudos e na fé; o lar emocional pode estar longe de onde se nasceu.
+@ combinacao.lua.casa.10 | Planeta na casa | Lua na casa 10 | longo
+Na casa 10, a Lua expõe a vida emocional ao público; há vocação para cuidar das pessoas e uma carreira sensível às fases.
+@ combinacao.lua.casa.11 | Planeta na casa | Lua na casa 11 | longo
+Na casa 11, a Lua encontra segurança nos amigos e nos grupos, que funcionam como família escolhida.
+@ combinacao.lua.casa.12 | Planeta na casa | Lua na casa 12 | longo
+Na casa 12, a Lua guarda as emoções no íntimo; há sensibilidade psíquica, necessidade de recolhimento e forte vida interior.
+@ combinacao.mercurio.casa.1 | Planeta na casa | Mercúrio na casa 1 | longo
+Na casa 1, Mercúrio torna você comunicativo e curioso; a inteligência é parte visível da personalidade.
+@ combinacao.mercurio.casa.2 | Planeta na casa | Mercúrio na casa 2 | longo
+Na casa 2, Mercúrio liga a mente aos recursos: há talento para negócios, comércio e para ganhar com as ideias.
+@ combinacao.mercurio.casa.3 | Planeta na casa | Mercúrio na casa 3 | longo
+Na casa 3, Mercúrio está à vontade: a palavra, os estudos, a escrita e as trocas cotidianas são o seu terreno.
+@ combinacao.mercurio.casa.4 | Planeta na casa | Mercúrio na casa 4 | longo
+Na casa 4, Mercúrio leva a mente ao lar e à memória; pode haver estudo ou trabalho em casa e conversas de família importantes.
+@ combinacao.mercurio.casa.5 | Planeta na casa | Mercúrio na casa 5 | longo
+Na casa 5, Mercúrio coloca a inteligência a serviço da criação, do jogo e do ensino a crianças.
+@ combinacao.mercurio.casa.6 | Planeta na casa | Mercúrio na casa 6 | longo
+Na casa 6, Mercúrio torna a mente prática e organizada no trabalho; há talento para análise e para resolver problemas.
+@ combinacao.mercurio.casa.7 | Planeta na casa | Mercúrio na casa 7 | longo
+Na casa 7, Mercúrio pede diálogo nas parcerias; você se entende melhor conversando e atrai pessoas inteligentes.
+@ combinacao.mercurio.casa.8 | Planeta na casa | Mercúrio na casa 8 | longo
+Na casa 8, Mercúrio investiga o que está escondido: há interesse pela psicologia, pelo oculto e pelos mistérios.
+@ combinacao.mercurio.casa.9 | Planeta na casa | Mercúrio na casa 9 | longo
+Na casa 9, Mercúrio busca o saber amplo: idiomas, viagens, filosofia e ensino superior atraem a mente.
+@ combinacao.mercurio.casa.10 | Planeta na casa | Mercúrio na casa 10 | longo
+Na casa 10, Mercúrio leva a comunicação à carreira; a palavra, o ensino ou o comércio podem ser a profissão.
+@ combinacao.mercurio.casa.11 | Planeta na casa | Mercúrio na casa 11 | longo
+Na casa 11, Mercúrio se expressa nos grupos e nas redes; as ideias crescem na troca com os amigos.
+@ combinacao.mercurio.casa.12 | Planeta na casa | Mercúrio na casa 12 | longo
+Na casa 12, Mercúrio pensa no silêncio: há intuição, imaginação e uma mente que capta o que não é dito.
+@ combinacao.venus.casa.1 | Planeta na casa | Vênus na casa 1 | longo
+Na casa 1, Vênus traz charme, graça e uma presença agradável; a beleza faz parte da sua imagem.
+@ combinacao.venus.casa.2 | Planeta na casa | Vênus na casa 2 | longo
+Na casa 2, Vênus favorece os recursos e o prazer de bens bonitos; há talento para ganhar com a arte ou com o belo.
+@ combinacao.venus.casa.3 | Planeta na casa | Vênus na casa 3 | longo
+Na casa 3, Vênus suaviza a palavra; há gentileza na comunicação e bons laços com irmãos e vizinhos.
+@ combinacao.venus.casa.4 | Planeta na casa | Vênus na casa 4 | longo
+Na casa 4, Vênus traz harmonia ao lar; a casa bonita e acolhedora é fonte de felicidade.
+@ combinacao.venus.casa.5 | Planeta na casa | Vênus na casa 5 | longo
+Na casa 5, Vênus favorece o romance, a arte e o lazer; amar e criar trazem alegria.
+@ combinacao.venus.casa.6 | Planeta na casa | Vênus na casa 6 | longo
+Na casa 6, Vênus pede um trabalho agradável e um ambiente harmonioso; há prazer em servir e cuidar.
+@ combinacao.venus.casa.7 | Planeta na casa | Vênus na casa 7 | longo
+Na casa 7, Vênus está à vontade: favorece as parcerias, o casamento e a capacidade de harmonizar.
+@ combinacao.venus.casa.8 | Planeta na casa | Vênus na casa 8 | longo
+Na casa 8, Vênus intensifica a intimidade e a sexualidade; também pode trazer ganhos por meio do outro.
+@ combinacao.venus.casa.9 | Planeta na casa | Vênus na casa 9 | longo
+Na casa 9, Vênus se encanta por culturas, viagens e filosofias; o amor pode vir de longe.
+@ combinacao.venus.casa.10 | Planeta na casa | Vênus na casa 10 | longo
+Na casa 10, Vênus favorece a imagem pública e carreiras ligadas à beleza, à arte ou às relações.
+@ combinacao.venus.casa.11 | Planeta na casa | Vênus na casa 11 | longo
+Na casa 11, Vênus favorece as amizades e os grupos; os amigos podem virar amores, e o contrário também.
+@ combinacao.venus.casa.12 | Planeta na casa | Vênus na casa 12 | longo
+Na casa 12, Vênus ama em silêncio: há amores secretos, compaixão e um amor de dimensão espiritual.
+@ combinacao.marte.casa.1 | Planeta na casa | Marte na casa 1 | longo
+Na casa 1, Marte dá energia, coragem e presença física; você age primeiro e pensa depois.
+@ combinacao.marte.casa.2 | Planeta na casa | Marte na casa 2 | longo
+Na casa 2, Marte põe energia em conquistar recursos; há garra para ganhar dinheiro, e às vezes pressa para gastar.
+@ combinacao.marte.casa.3 | Planeta na casa | Marte na casa 3 | longo
+Na casa 3, Marte torna a palavra afiada e a mente combativa; os debates estimulam.
+@ combinacao.marte.casa.4 | Planeta na casa | Marte na casa 4 | longo
+Na casa 4, Marte traz energia, e às vezes conflito, para o lar; você defende com força os seus.
+@ combinacao.marte.casa.5 | Planeta na casa | Marte na casa 5 | longo
+Na casa 5, Marte coloca paixão na criação, no esporte e no amor; há espírito competitivo e vontade de se divertir.
+@ combinacao.marte.casa.6 | Planeta na casa | Marte na casa 6 | longo
+Na casa 6, Marte põe energia no trabalho; você é dedicado, mas precisa cuidar do estresse e do corpo.
+@ combinacao.marte.casa.7 | Planeta na casa | Marte na casa 7 | longo
+Na casa 7, Marte traz intensidade às parcerias; pode atrair pessoas fortes e viver conflitos que fazem crescer.
+@ combinacao.marte.casa.8 | Planeta na casa | Marte na casa 8 | longo
+Na casa 8, Marte intensifica o desejo, a sexualidade e a capacidade de atravessar crises.
+@ combinacao.marte.casa.9 | Planeta na casa | Marte na casa 9 | longo
+Na casa 9, Marte luta por ideais e crenças; há gosto pela aventura e pelas viagens.
+@ combinacao.marte.casa.10 | Planeta na casa | Marte na casa 10 | longo
+Na casa 10, Marte dá ambição e garra na carreira; você quer conquistar uma posição pelo próprio esforço.
+@ combinacao.marte.casa.11 | Planeta na casa | Marte na casa 11 | longo
+Na casa 11, Marte põe energia em grupos e causas; você mobiliza os amigos e luta por projetos coletivos.
+@ combinacao.marte.casa.12 | Planeta na casa | Marte na casa 12 | longo
+Na casa 12, Marte age nos bastidores; a força fica escondida e precisa encontrar canais conscientes.
+@ combinacao.jupiter.casa.1 | Planeta na casa | Júpiter na casa 1 | longo
+Na casa 1, Júpiter dá otimismo, generosidade e uma presença expansiva; há sorte quando você confia em si.
+@ combinacao.jupiter.casa.2 | Planeta na casa | Júpiter na casa 2 | longo
+Na casa 2, Júpiter favorece os recursos e a prosperidade; a generosidade com o que se tem atrai mais.
+@ combinacao.jupiter.casa.3 | Planeta na casa | Júpiter na casa 3 | longo
+Na casa 3, Júpiter amplia a mente e a comunicação; há talento para ensinar e aprender.
+@ combinacao.jupiter.casa.4 | Planeta na casa | Júpiter na casa 4 | longo
+Na casa 4, Júpiter traz um lar amplo e acolhedor e uma família que protege.
+@ combinacao.jupiter.casa.5 | Planeta na casa | Júpiter na casa 5 | longo
+Na casa 5, Júpiter favorece a criatividade, o romance e a alegria; os filhos podem trazer bênçãos.
+@ combinacao.jupiter.casa.6 | Planeta na casa | Júpiter na casa 6 | longo
+Na casa 6, Júpiter favorece o trabalho e a saúde; há sorte no serviço e prazer em ser útil.
+@ combinacao.jupiter.casa.7 | Planeta na casa | Júpiter na casa 7 | longo
+Na casa 7, Júpiter favorece as parcerias e o casamento; os outros trazem oportunidades.
+@ combinacao.jupiter.casa.8 | Planeta na casa | Júpiter na casa 8 | longo
+Na casa 8, Júpiter traz proteção nas crises e possibilidade de ganhos por heranças ou pelo outro.
+@ combinacao.jupiter.casa.9 | Planeta na casa | Júpiter na casa 9 | longo
+Na casa 9, Júpiter está à vontade: favorece os estudos superiores, as viagens e a busca espiritual.
+@ combinacao.jupiter.casa.10 | Planeta na casa | Júpiter na casa 10 | longo
+Na casa 10, Júpiter favorece a carreira e o reconhecimento; há chance de posições de destaque.
+@ combinacao.jupiter.casa.11 | Planeta na casa | Júpiter na casa 11 | longo
+Na casa 11, Júpiter traz amigos generosos e grandes projetos coletivos.
+@ combinacao.jupiter.casa.12 | Planeta na casa | Júpiter na casa 12 | longo
+Na casa 12, Júpiter dá proteção invisível e uma fé profunda; há bênçãos no silêncio e no serviço.
+@ combinacao.saturno.casa.1 | Planeta na casa | Saturno na casa 1 | longo
+Na casa 1, Saturno dá seriedade e responsabilidade desde cedo; a confiança em si se constrói com o tempo.
+@ combinacao.saturno.casa.2 | Planeta na casa | Saturno na casa 2 | longo
+Na casa 2, Saturno pede esforço com os recursos; a segurança material vem devagar, mas se torna sólida.
+@ combinacao.saturno.casa.3 | Planeta na casa | Saturno na casa 3 | longo
+Na casa 3, Saturno torna a mente séria e cuidadosa; pode haver dificuldades nos estudos no início, que dão profundidade.
+@ combinacao.saturno.casa.4 | Planeta na casa | Saturno na casa 4 | longo
+Na casa 4, Saturno pede maturidade na família e no lar; as raízes trazem responsabilidades.
+@ combinacao.saturno.casa.5 | Planeta na casa | Saturno na casa 5 | longo
+Na casa 5, Saturno pede seriedade na criação e no amor; a alegria se aprende e amadurece.
+@ combinacao.saturno.casa.6 | Planeta na casa | Saturno na casa 6 | longo
+Na casa 6, Saturno pede disciplina no trabalho e na saúde; a rotina bem estruturada é a chave.
+@ combinacao.saturno.casa.7 | Planeta na casa | Saturno na casa 7 | longo
+Na casa 7, Saturno pede maturidade nas parcerias; os compromissos são sérios e duradouros.
+@ combinacao.saturno.casa.8 | Planeta na casa | Saturno na casa 8 | longo
+Na casa 8, Saturno pede enfrentar medos profundos e lidar com o que é partilhado com responsabilidade.
+@ combinacao.saturno.casa.9 | Planeta na casa | Saturno na casa 9 | longo
+Na casa 9, Saturno pede fé testada e estudo sério; a sabedoria vem da experiência.
+@ combinacao.saturno.casa.10 | Planeta na casa | Saturno na casa 10 | longo
+Na casa 10, Saturno pede persistência na carreira; o reconhecimento vem com o tempo e o esforço.
+@ combinacao.saturno.casa.11 | Planeta na casa | Saturno na casa 11 | longo
+Na casa 11, Saturno pede responsabilidade nos grupos; poucos amigos, mas sólidos.
+@ combinacao.saturno.casa.12 | Planeta na casa | Saturno na casa 12 | longo
+Na casa 12, Saturno pede enfrentar medos ocultos; a disciplina espiritual traz força.
+@ combinacao.urano.casa.1 | Planeta na casa | Urano na casa 1 | longo
+Na casa 1, Urano dá uma personalidade original, independente e às vezes surpreendente; você não cabe em moldes.
+@ combinacao.urano.casa.2 | Planeta na casa | Urano na casa 2 | longo
+Na casa 2, Urano traz mudanças súbitas nos recursos e valores fora do comum; há talento para ganhar de forma inovadora.
+@ combinacao.urano.casa.3 | Planeta na casa | Urano na casa 3 | longo
+Na casa 3, Urano dá uma mente inventiva e rápida; as ideias surgem como lampejos.
+@ combinacao.urano.casa.4 | Planeta na casa | Urano na casa 4 | longo
+Na casa 4, Urano traz um lar fora do comum, mudanças de casa e necessidade de liberdade dentro da família.
+@ combinacao.urano.casa.5 | Planeta na casa | Urano na casa 5 | longo
+Na casa 5, Urano dá criatividade original e amores inesperados; a diversão pede novidade.
+@ combinacao.urano.casa.6 | Planeta na casa | Urano na casa 6 | longo
+Na casa 6, Urano pede liberdade no trabalho e rotinas flexíveis; há talento para inovar métodos.
+@ combinacao.urano.casa.7 | Planeta na casa | Urano na casa 7 | longo
+Na casa 7, Urano pede parcerias livres e diferentes; as relações podem começar e mudar de repente.
+@ combinacao.urano.casa.8 | Planeta na casa | Urano na casa 8 | longo
+Na casa 8, Urano traz transformações súbitas e interesse pelo que é oculto e tabu.
+@ combinacao.urano.casa.9 | Planeta na casa | Urano na casa 9 | longo
+Na casa 9, Urano liberta as crenças; há interesse por filosofias novas e viagens inesperadas.
+@ combinacao.urano.casa.10 | Planeta na casa | Urano na casa 10 | longo
+Na casa 10, Urano pede uma carreira fora do comum, com liberdade e mudanças de rumo.
+@ combinacao.urano.casa.11 | Planeta na casa | Urano na casa 11 | longo
+Na casa 11, Urano está à vontade: amigos diferentes, grupos inovadores e projetos de futuro.
+@ combinacao.urano.casa.12 | Planeta na casa | Urano na casa 12 | longo
+Na casa 12, Urano traz intuições súbitas e uma vida interior que se liberta pelo despertar espiritual.
+@ combinacao.netuno.casa.1 | Planeta na casa | Netuno na casa 1 | longo
+Na casa 1, Netuno dá uma presença sensível, sonhadora e às vezes difícil de definir.
+@ combinacao.netuno.casa.2 | Planeta na casa | Netuno na casa 2 | longo
+Na casa 2, Netuno pede cuidado com os recursos; há desapego e possibilidade de ganhar com a arte ou com o espiritual.
+@ combinacao.netuno.casa.3 | Planeta na casa | Netuno na casa 3 | longo
+Na casa 3, Netuno dá uma mente poética e intuitiva; a comunicação passa por imagens.
+@ combinacao.netuno.casa.4 | Planeta na casa | Netuno na casa 4 | longo
+Na casa 4, Netuno idealiza o lar e a família; a casa pode ser um refúgio espiritual.
+@ combinacao.netuno.casa.5 | Planeta na casa | Netuno na casa 5 | longo
+Na casa 5, Netuno inspira a criação artística e o romance idealizado.
+@ combinacao.netuno.casa.6 | Planeta na casa | Netuno na casa 6 | longo
+Na casa 6, Netuno pede trabalho com sentido e cuidado com a sensibilidade do corpo.
+@ combinacao.netuno.casa.7 | Planeta na casa | Netuno na casa 7 | longo
+Na casa 7, Netuno idealiza as parcerias; o aprendizado é ver o outro como ele é.
+@ combinacao.netuno.casa.8 | Planeta na casa | Netuno na casa 8 | longo
+Na casa 8, Netuno aprofunda a intuição e a ligação com o mistério e o invisível.
+@ combinacao.netuno.casa.9 | Planeta na casa | Netuno na casa 9 | longo
+Na casa 9, Netuno traz uma fé mística e o desejo de transcender por meio da espiritualidade.
+@ combinacao.netuno.casa.10 | Planeta na casa | Netuno na casa 10 | longo
+Na casa 10, Netuno pede uma vocação inspirada, ligada à arte, ao cuidado ou ao espiritual.
+@ combinacao.netuno.casa.11 | Planeta na casa | Netuno na casa 11 | longo
+Na casa 11, Netuno idealiza os amigos e os grupos; há sonhos coletivos e ideais humanitários.
+@ combinacao.netuno.casa.12 | Planeta na casa | Netuno na casa 12 | longo
+Na casa 12, Netuno está à vontade: forte vida espiritual, intuição e compaixão.
+@ combinacao.plutao.casa.1 | Planeta na casa | Plutão na casa 1 | longo
+Na casa 1, Plutão dá uma presença intensa e magnética; a vida passa por renascimentos da identidade.
+@ combinacao.plutao.casa.2 | Planeta na casa | Plutão na casa 2 | longo
+Na casa 2, Plutão transforma a relação com os recursos; pode haver ganhos e perdas intensos.
+@ combinacao.plutao.casa.3 | Planeta na casa | Plutão na casa 3 | longo
+Na casa 3, Plutão dá uma mente penetrante; a palavra tem poder de transformar.
+@ combinacao.plutao.casa.4 | Planeta na casa | Plutão na casa 4 | longo
+Na casa 4, Plutão traz transformações profundas na família e nas raízes.
+@ combinacao.plutao.casa.5 | Planeta na casa | Plutão na casa 5 | longo
+Na casa 5, Plutão intensifica a criação e o amor; as paixões transformam.
+@ combinacao.plutao.casa.6 | Planeta na casa | Plutão na casa 6 | longo
+Na casa 6, Plutão transforma pelo trabalho e pela saúde; há capacidade de regenerar o corpo.
+@ combinacao.plutao.casa.7 | Planeta na casa | Plutão na casa 7 | longo
+Na casa 7, Plutão traz parcerias intensas e transformadoras; o poder se joga na relação.
+@ combinacao.plutao.casa.8 | Planeta na casa | Plutão na casa 8 | longo
+Na casa 8, Plutão está à vontade: intensidade, crises e um grande poder de renascer.
+@ combinacao.plutao.casa.9 | Planeta na casa | Plutão na casa 9 | longo
+Na casa 9, Plutão transforma as crenças; a busca de verdade é intensa e profunda.
+@ combinacao.plutao.casa.10 | Planeta na casa | Plutão na casa 10 | longo
+Na casa 10, Plutão traz uma carreira de poder e transformação; há desejo de influência.
+@ combinacao.plutao.casa.11 | Planeta na casa | Plutão na casa 11 | longo
+Na casa 11, Plutão transforma pelos grupos e amizades; há força para mudar o coletivo.
+@ combinacao.plutao.casa.12 | Planeta na casa | Plutão na casa 12 | longo
+Na casa 12, Plutão mexe no inconsciente; a cura vem de enfrentar o que está escondido.
+@ combinacao.nodo-norte.casa.1 | Planeta na casa | Nodo Norte na casa 1 | longo
+Na casa 1, o Nodo Norte pede aprender a se afirmar e a ter iniciativa própria, sem depender do outro.
+@ combinacao.nodo-norte.casa.2 | Planeta na casa | Nodo Norte na casa 2 | longo
+Na casa 2, o Nodo Norte pede construir os próprios recursos e valores com simplicidade.
+@ combinacao.nodo-norte.casa.3 | Planeta na casa | Nodo Norte na casa 3 | longo
+Na casa 3, o Nodo Norte pede curiosidade, escuta e comunicação do dia a dia.
+@ combinacao.nodo-norte.casa.4 | Planeta na casa | Nodo Norte na casa 4 | longo
+Na casa 4, o Nodo Norte pede voltar-se para o lar, a família e a vida interior.
+@ combinacao.nodo-norte.casa.5 | Planeta na casa | Nodo Norte na casa 5 | longo
+Na casa 5, o Nodo Norte pede criar, brincar e expressar o coração.
+@ combinacao.nodo-norte.casa.6 | Planeta na casa | Nodo Norte na casa 6 | longo
+Na casa 6, o Nodo Norte pede rotina, serviço e cuidado concreto com o corpo.
+@ combinacao.nodo-norte.casa.7 | Planeta na casa | Nodo Norte na casa 7 | longo
+Na casa 7, o Nodo Norte pede aprender a parceria e a cooperação.
+@ combinacao.nodo-norte.casa.8 | Planeta na casa | Nodo Norte na casa 8 | longo
+Na casa 8, o Nodo Norte pede entrega, intimidade e coragem para se transformar.
+@ combinacao.nodo-norte.casa.9 | Planeta na casa | Nodo Norte na casa 9 | longo
+Na casa 9, o Nodo Norte pede buscar sentido, estudar e ampliar os horizontes.
+@ combinacao.nodo-norte.casa.10 | Planeta na casa | Nodo Norte na casa 10 | longo
+Na casa 10, o Nodo Norte pede assumir uma missão no mundo e a própria autoridade.
+@ combinacao.nodo-norte.casa.11 | Planeta na casa | Nodo Norte na casa 11 | longo
+Na casa 11, o Nodo Norte pede abrir-se ao coletivo, aos amigos e aos projetos de futuro.
+@ combinacao.nodo-norte.casa.12 | Planeta na casa | Nodo Norte na casa 12 | longo
+Na casa 12, o Nodo Norte pede recolhimento, fé e entrega ao que é maior.
+@ combinacao.nodo-sul.casa.1 | Planeta na casa | Nodo Sul na casa 1 | longo
+Na casa 1, o Nodo Sul mostra muita familiaridade com agir sozinho; o caminho é a parceria.
+@ combinacao.nodo-sul.casa.2 | Planeta na casa | Nodo Sul na casa 2 | longo
+Na casa 2, o Nodo Sul mostra apego ao que é seu; o caminho é a partilha e a transformação.
+@ combinacao.nodo-sul.casa.3 | Planeta na casa | Nodo Sul na casa 3 | longo
+Na casa 3, o Nodo Sul mostra conforto na informação e na conversa; o caminho é a sabedoria mais ampla.
+@ combinacao.nodo-sul.casa.4 | Planeta na casa | Nodo Sul na casa 4 | longo
+Na casa 4, o Nodo Sul mostra conforto no lar e na família; o caminho é a realização no mundo.
+@ combinacao.nodo-sul.casa.5 | Planeta na casa | Nodo Sul na casa 5 | longo
+Na casa 5, o Nodo Sul mostra conforto no brilho pessoal; o caminho é o coletivo.
+@ combinacao.nodo-sul.casa.6 | Planeta na casa | Nodo Sul na casa 6 | longo
+Na casa 6, o Nodo Sul mostra conforto no dever e na rotina; o caminho é a fé e a entrega.
+@ combinacao.nodo-sul.casa.7 | Planeta na casa | Nodo Sul na casa 7 | longo
+Na casa 7, o Nodo Sul mostra conforto na vida a dois; o caminho é a afirmação de si.
+@ combinacao.nodo-sul.casa.8 | Planeta na casa | Nodo Sul na casa 8 | longo
+Na casa 8, o Nodo Sul mostra familiaridade com crises e intensidades; o caminho é a estabilidade.
+@ combinacao.nodo-sul.casa.9 | Planeta na casa | Nodo Sul na casa 9 | longo
+Na casa 9, o Nodo Sul mostra conforto nas grandes certezas; o caminho é a escuta e a curiosidade.
+@ combinacao.nodo-sul.casa.10 | Planeta na casa | Nodo Sul na casa 10 | longo
+Na casa 10, o Nodo Sul mostra conforto na carreira e no controle; o caminho é a vida afetiva.
+@ combinacao.nodo-sul.casa.11 | Planeta na casa | Nodo Sul na casa 11 | longo
+Na casa 11, o Nodo Sul mostra conforto no grupo; o caminho é a expressão pessoal.
+@ combinacao.nodo-sul.casa.12 | Planeta na casa | Nodo Sul na casa 12 | longo
+Na casa 12, o Nodo Sul mostra conforto no recolhimento; o caminho é a ação no cotidiano.
+@ combinacao.lilith.casa.1 | Planeta na casa | Lilith na casa 1 | longo
+Na casa 1, Lilith dá uma presença indomável; você não aceita ser enquadrado.
+@ combinacao.lilith.casa.2 | Planeta na casa | Lilith na casa 2 | longo
+Na casa 2, Lilith questiona os valores e a relação com o dinheiro e com o corpo.
+@ combinacao.lilith.casa.3 | Planeta na casa | Lilith na casa 3 | longo
+Na casa 3, Lilith dá voz ao que é proibido; a palavra pode ser provocadora.
+@ combinacao.lilith.casa.4 | Planeta na casa | Lilith na casa 4 | longo
+Na casa 4, Lilith toca feridas da família e do lar; a liberdade vem de criar o próprio ninho.
+@ combinacao.lilith.casa.5 | Planeta na casa | Lilith na casa 5 | longo
+Na casa 5, Lilith traz uma criatividade e uma sexualidade que não pedem licença.
+@ combinacao.lilith.casa.6 | Planeta na casa | Lilith na casa 6 | longo
+Na casa 6, Lilith recusa as rotinas impostas; o trabalho precisa de autonomia.
+@ combinacao.lilith.casa.7 | Planeta na casa | Lilith na casa 7 | longo
+Na casa 7, Lilith desafia os pactos da parceria; as relações pedem verdade e liberdade.
+@ combinacao.lilith.casa.8 | Planeta na casa | Lilith na casa 8 | longo
+Na casa 8, Lilith intensifica o desejo e o mistério; há poder sobre o oculto.
+@ combinacao.lilith.casa.9 | Planeta na casa | Lilith na casa 9 | longo
+Na casa 9, Lilith questiona dogmas e crenças; a fé precisa ser própria.
+@ combinacao.lilith.casa.10 | Planeta na casa | Lilith na casa 10 | longo
+Na casa 10, Lilith desafia a autoridade e as convenções na carreira.
+@ combinacao.lilith.casa.11 | Planeta na casa | Lilith na casa 11 | longo
+Na casa 11, Lilith traz uma rebeldia que se expressa nos grupos e nas causas.
+@ combinacao.lilith.casa.12 | Planeta na casa | Lilith na casa 12 | longo
+Na casa 12, Lilith guarda desejos ocultos; a força vem de encará-los com consciência.
+@ combinacao.quiron.casa.1 | Planeta na casa | Quíron na casa 1 | longo
+Na casa 1, Quíron toca a autoimagem e o direito de existir; ao curar, você inspira os outros a se aceitarem.
+@ combinacao.quiron.casa.2 | Planeta na casa | Quíron na casa 2 | longo
+Na casa 2, Quíron toca o valor próprio e a segurança; ao curar, você ensina a confiança.
+@ combinacao.quiron.casa.3 | Planeta na casa | Quíron na casa 3 | longo
+Na casa 3, Quíron toca a comunicação e os estudos; ao curar, você se torna uma voz que ajuda.
+@ combinacao.quiron.casa.4 | Planeta na casa | Quíron na casa 4 | longo
+Na casa 4, Quíron toca as raízes e a família; ao curar, você acolhe quem não teve lar.
+@ combinacao.quiron.casa.5 | Planeta na casa | Quíron na casa 5 | longo
+Na casa 5, Quíron toca a criatividade e a alegria; ao curar, você ajuda os outros a se expressarem.
+@ combinacao.quiron.casa.6 | Planeta na casa | Quíron na casa 6 | longo
+Na casa 6, Quíron toca a saúde e o trabalho; ao curar, surgem dons de cuidado.
+@ combinacao.quiron.casa.7 | Planeta na casa | Quíron na casa 7 | longo
+Na casa 7, Quíron toca as relações; ao curar, você ajuda a curar os vínculos dos outros.
+@ combinacao.quiron.casa.8 | Planeta na casa | Quíron na casa 8 | longo
+Na casa 8, Quíron toca a intimidade e as perdas; ao curar, você acompanha os outros nas crises.
+@ combinacao.quiron.casa.9 | Planeta na casa | Quíron na casa 9 | longo
+Na casa 9, Quíron toca a fé e o sentido; ao curar, você se torna um guia.
+@ combinacao.quiron.casa.10 | Planeta na casa | Quíron na casa 10 | longo
+Na casa 10, Quíron toca a vocação e o reconhecimento; ao curar, a ferida vira missão.
+@ combinacao.quiron.casa.11 | Planeta na casa | Quíron na casa 11 | longo
+Na casa 11, Quíron toca o pertencimento; ao curar, você acolhe os que se sentem à margem.
+@ combinacao.quiron.casa.12 | Planeta na casa | Quíron na casa 12 | longo
+Na casa 12, Quíron toca o inconsciente e o espiritual; ao curar, surgem dons de cura sutil.

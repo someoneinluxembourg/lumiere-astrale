@@ -174,6 +174,10 @@ class SiteTest {
         } finally {
             textos.restaurar("combinacao.sol.signo.peixes");
         }
+        // restaurada, volta o rascunho, e nao a frase dos moldes
+        mvc.perform(post("/mapa").param("data", "1987-03-14").param("hora", "14:30").param("cidadeId", "3390760"))
+                .andExpect(content().string(containsString("Com o Sol em Peixes, a identidade")))
+                .andExpect(content().string(containsString("Na casa 8, o Sol mergulha")));
     }
 
     @Test
