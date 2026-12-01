@@ -123,6 +123,9 @@ class SiteTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.corpos[0].chave").value("sol"))
                 .andExpect(jsonPath("$.corpos[0].signo.chave").value("peixes"))
+                .andExpect(jsonPath("$.corpos[0].glifo").value("☉"))
+                .andExpect(jsonPath("$.corpos[0].signo.glifo").value("♓"))
+                .andExpect(jsonPath("$.aspectos[0].tipoNome").exists())
                 .andExpect(jsonPath("$.momento.deslocamento").value("-03:00"))
                 .andExpect(jsonPath("$.casas.cuspides.length()").value(12))
                 .andExpect(jsonPath("$.corpos[0].interpretacaoHtml").exists());

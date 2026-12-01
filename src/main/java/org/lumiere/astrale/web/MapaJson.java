@@ -43,6 +43,7 @@ final class MapaJson {
             Map<String, Object> c = new LinkedHashMap<>();
             c.put("chave", x.corpo().chave);
             c.put("nome", x.corpo().nome);
+            c.put("glifo", x.corpo().sigla().isEmpty() ? Character.toString(x.corpo().glifo) : x.corpo().sigla());
             c.put("longitude", x.longitude());
             c.put("latitude", x.latitude());
             c.put("velocidade", x.velocidade());
@@ -81,7 +82,12 @@ final class MapaJson {
             Map<String, Object> x = new LinkedHashMap<>();
             x.put("a", a.a().chave);
             x.put("b", a.b().chave);
+            x.put("nomeA", a.a().nome);
+            x.put("nomeB", a.b().nome);
             x.put("tipo", a.tipo().chave);
+            x.put("tipoNome", a.tipo().nome);
+            x.put("glifo", Character.toString(a.tipo().glifo));
+            x.put("natureza", a.tipo().natureza.name().toLowerCase());
             x.put("angulo", a.tipo().angulo);
             x.put("orbe", a.orbe());
             x.put("aplicativo", a.aplicativo());
@@ -116,6 +122,6 @@ final class MapaJson {
     }
 
     private static Map<String, Object> signo(Signo s) {
-        return Map.of("chave", s.chave, "nome", s.nome);
+        return Map.of("chave", s.chave, "nome", s.nome, "glifo", Character.toString(s.glifo));
     }
 }
