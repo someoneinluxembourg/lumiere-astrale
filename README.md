@@ -24,7 +24,14 @@ POST /api/v1/mapa       Authorization: Bearer la_…
 { "data": "1987-03-14", "hora": "14:30", "cidadeId": 3390760, "casas": "P", "zodiaco": "tropical", "textos": true }
 
 POST /api/v1/mapa.svg   (o mesmo corpo; devolve a roda)
+POST /api/v1/mapa.pdf   (o mesmo corpo; o mapa em PDF, com as leituras)
 GET  /api/v1/cidades?q=recife
+
+POST /api/v1/transitos  o nascimento + "momento" ("2026-12-02T10:00" no fuso do nascimento, ou em UTC com "Z";
+                        padrão agora), "de" e "ate" (as datas exatas dos lentos; padrão 12 meses, no máximo 24)
+POST /api/v1/revolucao  o nascimento + "ano" (padrão o que está valendo) e "onde": {"cidadeId": …} (padrão o lugar do nascimento)
+POST /api/v1/sinastria  { "a": { nascimento }, "b": { nascimento }, "textos": true }
+                        cada um também em .svg (a roda; dupla nos trânsitos e na sinastria) e .pdf
 ```
 
 No lugar de `cidadeId`, pode ir `latitude`, `longitude` e `fuso` (`America/Recife` ou `-03:00`). Sem a hora, `"semHora": true`.

@@ -11,7 +11,7 @@
   <main>
     <section class="faixa veludo">
       <div class="miolo">
-        <p class="sobrelinha">Mapa astral</p>
+        <p class="sobrelinha" th:text="${sobrelinha ?: 'Mapa astral'}">Mapa astral</p>
         <h1 th:text="${ap.titulo()}">O seu mapa</h1>
         <p class="detalhes">
           <span th:text="${ap.data()}"></span>
@@ -27,6 +27,24 @@
     </section>
 
     <div class="miolo">
+      <div class="cartao introducao" th:if="${introducao}" th:utext="${introducao}"></div>
+      <form th:if="${revolucao != null}" method="post" action="/revolucao" class="cartao trocar-ano" autocomplete="off">
+        <th:block th:replace="~{fragmentos :: nascimento(${form}, '')}"></th:block>
+        <div class="campos">
+          <div class="campo">
+            <label for="ano">Ano</label>
+            <input id="ano" name="ano" type="number" min="1800" max="2399" th:value="${revolucao.ano()}" required>
+          </div>
+          <div class="campo">
+            <label for="cidade">Onde passa o aniversário</label>
+            <input id="cidade" name="onde.cidade" th:value="${revolucao.mapa().pedido().local().nome()}"
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes">
+            <input type="hidden" id="cidadeId" name="onde.cidadeId" th:value="${form.onde?.cidadeId}">
+            <ul id="sugestoes" class="sugestoes" role="listbox" hidden></ul>
+          </div>
+          <div class="campo"><button type="submit" class="botao botao-linha">Recalcular</button></div>
+        </div>
+      </form>
       <div class="mapa-topo">
         <div>
           <div class="alerta ouro" th:if="${ap.aviso()}" th:text="${ap.aviso()}" style="margin-top:0"></div>
@@ -204,6 +222,8 @@
         </div>
       </section>
 
+      <th:block th:if="${revolucao == null}"><section th:replace="~{fragmentos :: mais(${form})}"></section></th:block>
+
       <section class="convite veludo" th:with="link=${txt.texto('site.mapa.convite.link')}">
         <svg class="estrela-fundo" aria-hidden="true"><use href="#estrela" /></svg>
         <p class="sobrelinha" style="color:var(--ouro-300)">Lumière de la Liberté</p>
@@ -215,6 +235,17 @@
 
       <div class="acoes">
         <a href="/" class="botao botao-linha">Fazer outro mapa</a>
+        <!-- action fixo: com th:action o Spring poe' o token de CSRF e quer abrir sessao com a pagina ja' indo -->
+        <form th:if="${revolucao == null}" method="post" action="/mapa.pdf" style="display:inline">
+          <th:block th:replace="~{fragmentos :: nascimento(${form}, '')}"></th:block>
+          <button type="submit" class="botao botao-linha">Baixar em PDF</button>
+        </form>
+        <form th:if="${revolucao != null}" method="post" action="/revolucao.pdf" style="display:inline">
+          <th:block th:replace="~{fragmentos :: nascimento(${form}, '')}"></th:block>
+          <input type="hidden" name="ano" th:value="${revolucao.ano()}">
+          <input th:if="${form.onde != null}" type="hidden" name="onde.cidadeId" th:value="${form.onde.cidadeId}">
+          <button type="submit" class="botao botao-linha">Baixar em PDF</button>
+        </form>
         <button type="button" class="botao botao-linha" data-imprimir>Imprimir</button>
       </div>
     </div>

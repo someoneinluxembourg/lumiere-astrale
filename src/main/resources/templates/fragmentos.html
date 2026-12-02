@@ -60,6 +60,49 @@
     </div>
   </footer>
 
+  <!-- os dados do nascimento, escondidos, para pedir outro calculo da mesma pessoa -->
+  <th:block th:fragment="nascimento(f, p)">
+    <input type="hidden" th:name="${p + 'nome'}" th:value="${f.nome}">
+    <input type="hidden" th:name="${p + 'data'}" th:value="${f.data}">
+    <input type="hidden" th:name="${p + 'hora'}" th:value="${f.hora}">
+    <input type="hidden" th:if="${f.semHora}" th:name="${p + 'semHora'}" value="true">
+    <input type="hidden" th:name="${p + 'cidadeId'}" th:value="${f.cidadeId}">
+    <input type="hidden" th:name="${p + 'cidade'}" th:value="${f.cidade}">
+    <input type="hidden" th:name="${p + 'latitude'}" th:value="${f.latitude}">
+    <input type="hidden" th:name="${p + 'longitude'}" th:value="${f.longitude}">
+    <input type="hidden" th:name="${p + 'fuso'}" th:value="${f.fuso}">
+    <input type="hidden" th:name="${p + 'casas'}" th:value="${f.casas}">
+    <input type="hidden" th:name="${p + 'zodiaco'}" th:value="${f.zodiaco}">
+  </th:block>
+
+  <!-- o que mais se faz com o mesmo nascimento -->
+  <section th:fragment="mais(f)" class="secao mais">
+    <div class="cabeca-da-secao">
+      <h2>Mais do seu céu</h2>
+      <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+    </div>
+    <div class="tres">
+      <form method="post" action="/transitos" class="cartao cartao-de-tema">
+        <th:block th:replace="~{fragmentos :: nascimento(${f}, '')}"></th:block>
+        <h3>Trânsitos</h3>
+        <p th:text="${txt.texto('site.mais.transitos')}"></p>
+        <button type="submit" class="botao botao-linha">Ver os trânsitos</button>
+      </form>
+      <form method="post" action="/revolucao" class="cartao cartao-de-tema">
+        <th:block th:replace="~{fragmentos :: nascimento(${f}, '')}"></th:block>
+        <h3>Revolução solar</h3>
+        <p th:text="${txt.texto('site.mais.revolucao')}"></p>
+        <button type="submit" class="botao botao-linha" th:disabled="${f.semHora}">Ver a revolução</button>
+      </form>
+      <form method="post" action="/sinastria" class="cartao cartao-de-tema">
+        <th:block th:replace="~{fragmentos :: nascimento(${f}, 'a.')}"></th:block>
+        <h3>Sinastria</h3>
+        <p th:text="${txt.texto('site.mais.sinastria')}"></p>
+        <button type="submit" class="botao botao-linha">Comparar com outra pessoa</button>
+      </form>
+    </div>
+  </section>
+
 </body>
 
 </html>

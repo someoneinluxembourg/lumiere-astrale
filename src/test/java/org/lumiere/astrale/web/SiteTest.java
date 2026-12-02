@@ -200,4 +200,40 @@ class SiteTest {
         }
         textos.restaurar("site.inicio.titulo");
     }
+
+    @Test
+    void osOutrosMapasDoMesmoNascimento() throws Exception {
+        String[][] nasc = {{"data", "1987-03-14"}, {"hora", "14:30"}, {"cidadeId", "3390760"}, {"casas", "R"}, {"nome", "Ana"}};
+        var t = post("/transitos").param("momento", "2026-12-02T10:00");
+        var r = post("/revolucao").param("ano", "2026");
+        var p = post("/mapa.pdf");
+        for (String[] x : nasc) {
+            t.param(x[0], x[1]);
+            r.param(x[0], x[1]);
+            p.param(x[0], x[1]);
+        }
+        mvc.perform(t).andExpect(status().isOk()).andExpect(content().string(containsString("O céu do momento")))
+                .andExpect(content().string(containsString("Os grandes trânsitos do período")));
+        mvc.perform(r).andExpect(status().isOk()).andExpect(content().string(containsString("Revolução solar 2026")))
+                .andExpect(content().string(not(containsString("Mais do seu céu"))));
+        mvc.perform(p).andExpect(status().isOk()).andExpect(header().string("Content-Type", "application/pdf"));
+
+        var sem = post("/sinastria");
+        var com = post("/sinastria").param("b.data", "1990-05-01").param("b.hora", "08:00").param("b.cidadeId", "3390760")
+                .param("b.nome", "Bia");
+        for (String[] x : nasc) {
+            sem.param("a." + x[0], x[1]);
+            com.param("a." + x[0], x[1]);
+        }
+        mvc.perform(sem).andExpect(status().isOk()).andExpect(content().string(containsString("Com quem você quer comparar?")));
+        mvc.perform(com).andExpect(status().isOk()).andExpect(content().string(containsString("Ana e Bia")))
+                .andExpect(content().string(containsString("Aspectos entre os dois")));
+    }
+
+    @Test
+    void oMapaOfereceOsOutros() throws Exception {
+        mvc.perform(post("/mapa").param("data", "1987-03-14").param("hora", "14:30").param("cidadeId", "3390760"))
+                .andExpect(content().string(containsString("Mais do seu céu")))
+                .andExpect(content().string(containsString("action=\"/sinastria\"")));
+    }
 }

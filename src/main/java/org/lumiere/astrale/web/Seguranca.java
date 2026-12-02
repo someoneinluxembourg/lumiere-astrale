@@ -66,7 +66,8 @@ public class Seguranca {
                         .failureUrl("/admin/entrar?erro"))
                 .logout(l -> l.logoutUrl("/admin/sair").logoutSuccessUrl("/"))
                 // o formulario do mapa e a busca de cidades nao mudam nada de ninguem
-                .csrf(c -> c.ignoringRequestMatchers("/mapa", "/cidades"))
+                .csrf(c -> c.ignoringRequestMatchers("/mapa", "/cidades", "/mapa.pdf", "/transitos", "/transitos.pdf", "/revolucao",
+                        "/revolucao.pdf", "/sinastria", "/sinastria.pdf"))
                 .headers(h -> h.contentSecurityPolicy(c -> c.policyDirectives(CSP))
                         .referrerPolicy(r -> r.policy(
                                 org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.SAME_ORIGIN)));

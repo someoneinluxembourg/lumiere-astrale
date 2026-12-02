@@ -23,6 +23,12 @@ public final class Angulos {
         return normal(ate - de);
     }
 
+    /** O angulo levado para (-180, 180]: quanto falta ou passou. */
+    public static double assinado(double graus) {
+        double g = normal(graus);
+        return g > 180 ? g - 360 : g;
+    }
+
     /** "15°07'" a partir dos graus dentro do signo. */
     public static String grausEMinutos(double graus) {
         int totalMin = (int) Math.floor(graus * 60.0 + 1e-9);

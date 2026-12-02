@@ -245,3 +245,88 @@ Em {signo}, essa energia {expressao}.
 Na casa {casa}, ela se manifesta sobretudo {tema}.
 @ molde.retrogrado | Moldes das frases | Planeta retrógrado | curto
 Retrógrado, o planeta se volta para dentro: a sua energia é vivida de modo mais reflexivo e pessoal.
+
+@ ponto.sol.tema | Temas dos pontos natais | Sol | curto
+a identidade, a vitalidade e o propósito
+@ ponto.lua.tema | Temas dos pontos natais | Lua | curto
+as emoções, o lar e a segurança afetiva
+@ ponto.mercurio.tema | Temas dos pontos natais | Mercúrio | curto
+a mente, a fala e as trocas do dia a dia
+@ ponto.venus.tema | Temas dos pontos natais | Vênus | curto
+os afetos, o prazer e o senso de valor
+@ ponto.marte.tema | Temas dos pontos natais | Marte | curto
+a coragem, o desejo e a ação
+@ ponto.jupiter.tema | Temas dos pontos natais | Júpiter | curto
+a fé, o crescimento e as oportunidades
+@ ponto.saturno.tema | Temas dos pontos natais | Saturno | curto
+as responsabilidades, os limites e a maturidade
+@ ponto.urano.tema | Temas dos pontos natais | Urano | curto
+a liberdade, a originalidade e as mudanças
+@ ponto.netuno.tema | Temas dos pontos natais | Netuno | curto
+a intuição, os sonhos e a espiritualidade
+@ ponto.plutao.tema | Temas dos pontos natais | Plutão | curto
+o poder pessoal, as crises e os renascimentos
+@ ponto.nodo-norte.tema | Temas dos pontos natais | Nodo Norte | curto
+o caminho de crescimento desta vida
+@ ponto.lilith.tema | Temas dos pontos natais | Lilith | curto
+o desejo profundo e o que não se deixa domesticar
+@ ponto.quiron.tema | Temas dos pontos natais | Quíron | curto
+a ferida que ensina e o dom de curar
+@ ponto.ascendente.tema | Temas dos pontos natais | Ascendente | curto
+o corpo, a presença e o modo de começar as coisas
+@ ponto.meio-do-ceu.tema | Temas dos pontos natais | Meio do Céu | curto
+a carreira, a reputação e a direção de vida
+
+@ transito.sol | Trânsitos | Sol em trânsito | curto
+O Sol em trânsito ilumina por alguns dias e pede presença e consciência.
+@ transito.lua | Trânsitos | Lua em trânsito | curto
+A Lua em trânsito colore as emoções por algumas horas.
+@ transito.mercurio | Trânsitos | Mercúrio em trânsito | curto
+Mercúrio em trânsito movimenta conversas, notícias, estudos e decisões.
+@ transito.venus | Trânsitos | Vênus em trânsito | curto
+Vênus em trânsito traz encontros, gosto pelo belo e vontade de harmonia.
+@ transito.marte | Trânsitos | Marte em trânsito | curto
+Marte em trânsito dá energia, pressa e às vezes atrito.
+@ transito.jupiter | Trânsitos | Júpiter em trânsito | curto
+Júpiter em trânsito expande e abre portas; é tempo de crescer e confiar.
+@ transito.saturno | Trânsitos | Saturno em trânsito | curto
+Saturno em trânsito testa, estrutura e cobra maturidade; o que se constrói agora dura.
+@ transito.urano | Trânsitos | Urano em trânsito | curto
+Urano em trânsito traz o inesperado e o desejo de liberdade; o que estava preso se solta.
+@ transito.netuno | Trânsitos | Netuno em trânsito | curto
+Netuno em trânsito dissolve certezas e afina a intuição; pede fé e discernimento.
+@ transito.plutao | Trânsitos | Plutão em trânsito | curto
+Plutão em trânsito transforma em profundidade: algo termina para que algo renasça.
+@ transito.nodo-norte | Trânsitos | Nodo Norte em trânsito | curto
+O Nodo Norte em trânsito aponta encontros e escolhas ligados ao caminho de evolução.
+@ transito.quiron | Trânsitos | Quíron em trânsito | curto
+Quíron em trânsito toca feridas antigas para que possam ser cuidadas.
+@ transito.aspecto.conjuncao | Trânsitos | Em conjunção | curto
+Em conjunção, essa força pousa diretamente sobre
+@ transito.aspecto.sextil | Trânsitos | Em sextil | curto
+Em sextil, abre uma oportunidade que pede iniciativa, envolvendo
+@ transito.aspecto.quadratura | Trânsitos | Em quadratura | curto
+Em quadratura, cria uma tensão que pede ação e ajuste, envolvendo
+@ transito.aspecto.trigono | Trânsitos | Em trígono | curto
+Em trígono, flui com facilidade e favorece
+@ transito.aspecto.oposicao | Trânsitos | Em oposição | curto
+Em oposição, chega muitas vezes pelos outros e pede equilíbrio, envolvendo
+@ transito.introducao | Trânsitos | Introdução | longo
+Os trânsitos mostram o céu de agora sobre o seu mapa de nascimento. Os planetas lentos marcam os grandes ciclos; os rápidos, os dias.
+
+@ revolucao.introducao | Revolução solar | Introdução | longo
+A revolução solar é o mapa do instante em que o Sol volta ao ponto exato em que estava quando você nasceu. Ela descreve o clima do ano que vai de um aniversário ao outro: o Ascendente e as casas mostram onde a vida vai pedir mais atenção.
+
+@ sinastria.introducao | Sinastria | Introdução | longo
+A sinastria compara dois mapas. Os aspectos entre os planetas de um e os do outro mostram onde há afinidade, onde há atrito e onde um desperta o outro.
+@ sinastria.molde | Sinastria | Aspecto entre os dois (use {a}, {pessoaA}, {aspecto}, {b}, {pessoaB}) | curto
+{a} de {pessoaA} em {aspecto} com {b} de {pessoaB}
+@ sinastria.casa | Sinastria | Corpo na casa do outro (use {corpo}, {pessoa}, {casa}, {outra}, {tema}) | curto
+{corpo} de {pessoa} cai na casa {casa} de {outra}: o encontro se faz sentir {tema}.
+
+@ site.mais.transitos | Site | Mapa: cartão dos trânsitos | curto
+O céu de agora sobre o seu mapa, e as datas dos grandes trânsitos dos próximos doze meses.
+@ site.mais.revolucao | Site | Mapa: cartão da revolução solar | curto
+O mapa do seu ano, de um aniversário ao outro.
+@ site.mais.sinastria | Site | Mapa: cartão da sinastria | curto
+O seu mapa e o de outra pessoa, lado a lado: afinidades e desafios.

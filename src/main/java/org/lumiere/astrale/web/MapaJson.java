@@ -40,18 +40,7 @@ final class MapaJson {
 
         List<Map<String, Object>> corpos = new ArrayList<>();
         for (Mapa.Posicao x : m.posicoes()) {
-            Map<String, Object> c = new LinkedHashMap<>();
-            c.put("chave", x.corpo().chave);
-            c.put("nome", x.corpo().nome);
-            c.put("glifo", x.corpo().sigla().isEmpty() ? Character.toString(x.corpo().glifo) : x.corpo().sigla());
-            c.put("longitude", x.longitude());
-            c.put("latitude", x.latitude());
-            c.put("velocidade", x.velocidade());
-            c.put("signo", signo(x.signo()));
-            c.put("grau", x.grauNoSigno());
-            c.put("grauTexto", x.grau());
-            c.put("casa", x.casa());
-            c.put("retrogrado", x.retrogrado());
+            Map<String, Object> c = corpo(x);
             if (comTextos) {
                 c.put("titulo", leitura.titulo(x));
                 c.put("interpretacaoHtml", leitura.texto(x));
@@ -121,7 +110,28 @@ final class MapaJson {
         return r;
     }
 
-    private static Map<String, Object> signo(Signo s) {
+    /** Um corpo, sem leitura. */
+    static Map<String, Object> corpo(Mapa.Posicao x) {
+        Map<String, Object> c = new LinkedHashMap<>();
+        c.put("chave", x.corpo().chave);
+        c.put("nome", x.corpo().nome);
+        c.put("glifo", glifo(x.corpo()));
+        c.put("longitude", x.longitude());
+        c.put("latitude", x.latitude());
+        c.put("velocidade", x.velocidade());
+        c.put("signo", signo(x.signo()));
+        c.put("grau", x.grauNoSigno());
+        c.put("grauTexto", x.grau());
+        c.put("casa", x.casa());
+        c.put("retrogrado", x.retrogrado());
+        return c;
+    }
+
+    static String glifo(org.lumiere.astrale.mapa.Corpo c) {
+        return c.sigla().isEmpty() ? Character.toString(c.glifo) : c.sigla();
+    }
+
+    static Map<String, Object> signo(Signo s) {
         return Map.of("chave", s.chave, "nome", s.nome, "glifo", Character.toString(s.glifo));
     }
 }

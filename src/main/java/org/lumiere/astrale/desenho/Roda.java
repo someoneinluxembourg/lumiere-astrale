@@ -39,15 +39,43 @@ public class Roda {
         this.glifos = glifos;
     }
 
+    /** Uma linha de aspecto no centro da roda: de uma longitude a outra. */
+    public record LinhaDeAspecto(double de, double ate, TipoDeAspecto tipo, double orbe, String dica) {
+    }
+
     /** {@code id} prefixa os identificadores internos, para duas rodas na mesma pagina. */
     public String svg(Mapa m, String id) {
+        List<LinhaDeAspecto> linhas = new ArrayList<>();
+        for (Mapa.Aspecto a : m.aspectos()) {
+            Mapa.Posicao pa = m.posicao(a.a()).orElseThrow(), pb = m.posicao(a.b()).orElseThrow();
+            linhas.add(new LinhaDeAspecto(pa.longitude(), pb.longitude(), a.tipo(), a.orbe(),
+                    a.a().nome + " " + a.tipo().nome.toLowerCase(Locale.ROOT) + " " + a.b().nome + " (orbe " + a.orbeTexto() + ")"));
+        }
+        return desenhar(m, null, linhas, id, "Mapa astral");
+    }
+
+    /**
+     * A roda dupla: o mapa de dentro (o natal) e, num anel por fora, os corpos de outro momento (transitos)
+     * ou de outra pessoa (sinastria). As linhas do centro sao os aspectos entre os dois.
+     */
+    public String svgDuplo(Mapa interno, List<Mapa.Posicao> externos, List<LinhaDeAspecto> linhas, String id, String titulo) {
+        return desenhar(interno, externos, linhas, id, titulo);
+    }
+
+    private static final double R_SEPARA = 348, R_EXTERNO = 388, R_EXTERNO_GRAU = 361;
+
+    private String desenhar(Mapa m, List<Mapa.Posicao> externos, List<LinhaDeAspecto> linhas, String id, String titulo) {
+        boolean duplo = externos != null;
+        final double R_PLANETA = duplo ? 306 : Roda.R_PLANETA, R_GRAU = duplo ? 262 : Roda.R_GRAU,
+                R_CASA_NUM = duplo ? 226 : Roda.R_CASA_NUM, R_ASPECTOS = duplo ? 208 : Roda.R_ASPECTOS;
+        final double R_DENTRO = duplo ? R_SEPARA : R_ZOD, TAM = duplo ? 34 : 40;
         double asc = m.casas() != null ? m.casas().ascendente() : 0;
         StringBuilder s = new StringBuilder(24_000);
         Set<Integer> usados = new LinkedHashSet<>();
 
         s.append("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 1000\" role=\"img\" class=\"roda\"");
         s.append(" aria-labelledby=\"").append(id).append("-t\">");
-        s.append("<title id=\"").append(id).append("-t\">Mapa astral</title>");
+        s.append("<title id=\"").append(id).append("-t\">").append(esc(titulo)).append("</title>");
 
         // a faixa do zodiaco
         s.append("<defs><radialGradient id=\"").append(id).append("-v\" cx=\"50%\" cy=\"50%\" r=\"50%\">")
@@ -93,7 +121,7 @@ public class Roda {
                 double a = ang(cs[k * 3], asc);
                 s.append(linha(a, R_ASPECTOS, R_ZOD, VINHO, 2.4, 1));
                 double ar = a + Math.toRadians(k == 0 || k == 3 ? -4.6 : 4.6);
-                s.append(texto(x(ar, R_ZOD - 18), y(ar, R_ZOD - 18), siglas[k], 17, VINHO, 700));
+                s.append(texto(x(ar, R_DENTRO - 18), y(ar, R_DENTRO - 18), siglas[k], duplo ? 15 : 17, VINHO, 700));
             }
         } else {
             for (int i = 0; i < 12; i++) {
@@ -105,25 +133,42 @@ public class Roda {
         s.append(circulo(R_ASPECTOS, "#fbf6ec", LINHA, 1.2));
         s.append(estrela(18, OURO, 0.55));
         List<Mapa.Posicao> corpos = m.posicoes().stream().filter(p -> p.corpo().tipo != Corpo.Tipo.ANGULO).toList();
-        for (Mapa.Aspecto a : m.aspectos()) {
+        for (LinhaDeAspecto a : linhas) {
             if (a.tipo() == TipoDeAspecto.CONJUNCAO) {
                 continue;
             }
-            Mapa.Posicao pa = m.posicao(a.a()).orElseThrow(), pb = m.posicao(a.b()).orElseThrow();
             String cor = switch (a.tipo().natureza) {
                 case HARMONICO -> OURO_MEDIO;
                 case TENSO -> VINHO;
                 default -> "#8a7f73";
             };
             double largura = Math.max(0.8, 2.6 - a.orbe() * 0.28);
-            double aa = ang(pa.longitude(), asc), ab = ang(pb.longitude(), asc);
+            double aa = ang(a.de(), asc), ab = ang(a.ate(), asc);
             s.append("<line x1=\"").append(n(x(aa, R_ASPECTOS))).append("\" y1=\"").append(n(y(aa, R_ASPECTOS)))
                     .append("\" x2=\"").append(n(x(ab, R_ASPECTOS))).append("\" y2=\"").append(n(y(ab, R_ASPECTOS)))
                     .append("\" stroke=\"").append(cor).append("\" stroke-width=\"").append(n(largura))
                     .append("\" stroke-opacity=\"0.85\"")
                     .append(a.tipo().natureza == TipoDeAspecto.Natureza.AJUSTE ? " stroke-dasharray=\"6 5\"" : "")
-                    .append("><title>").append(esc(a.a().nome + " " + a.tipo().nome.toLowerCase(Locale.ROOT) + " "
-                            + a.b().nome + " (orbe " + a.orbeTexto() + ")")).append("</title></line>");
+                    .append("><title>").append(esc(a.dica())).append("</title></line>");
+        }
+
+        // o anel de fora: os corpos do outro momento ou da outra pessoa
+        if (duplo) {
+            s.append(circulo(R_SEPARA, "none", OURO_ESCURO, 1, 0.6));
+            List<Mapa.Posicao> fora = externos.stream().filter(p -> p.corpo().tipo != Corpo.Tipo.ANGULO).toList();
+            double[] ex = espalhar(fora);
+            for (int i = 0; i < fora.size(); i++) {
+                Mapa.Posicao p = fora.get(i);
+                double real = ang(p.longitude(), asc), mostra = ang(ex[i], asc);
+                s.append("<g class=\"externo\"><title>").append(esc(p.corpo().nome + " " + p.grau() + " " + p.signo().nome
+                        + (p.retrogrado() ? ", retrógrado" : ""))).append("</title>");
+                s.append(linha(real, R_ZOD - 7, R_ZOD, OURO_ESCURO, 2, 1));
+                usados.add(p.corpo().glifo);
+                s.append(simbolo(id, p.corpo().glifo, x(mostra, R_EXTERNO), y(mostra, R_EXTERNO), 28, VINHO, null));
+                s.append(texto(x(mostra, R_EXTERNO_GRAU), y(mostra, R_EXTERNO_GRAU),
+                        (int) Math.floor(p.grauNoSigno()) + "°" + (p.retrogrado() ? "℞" : ""), 13, OURO_ESCURO, 600));
+                s.append("</g>");
+            }
         }
 
         // os planetas, afastados quando se amontoam
@@ -134,18 +179,18 @@ public class Roda {
             String dica = p.corpo().nome + " " + p.grau() + " " + p.signo().nome
                     + (p.casa() != null ? ", casa " + p.casa() : "") + (p.retrogrado() ? ", retrógrado" : "");
             s.append("<g class=\"corpo\"><title>").append(esc(dica)).append("</title>");
-            s.append(linha(real, R_ZOD - 9, R_ZOD, VINHO, 2, 1));
+            s.append(linha(real, R_DENTRO - 9, R_DENTRO, VINHO, 2, 1));
             s.append(circuloEm(x(real, R_ASPECTOS), y(real, R_ASPECTOS), 3.2, VINHO));
-            s.append(linha2(x(real, R_ZOD - 9), y(real, R_ZOD - 9), x(mostra, R_PLANETA + 26), y(mostra, R_PLANETA + 26),
-                    LINHA));
+            s.append(linha2(x(real, R_DENTRO - 9), y(real, R_DENTRO - 9), x(mostra, R_PLANETA + TAM * 0.65),
+                    y(mostra, R_PLANETA + TAM * 0.65), LINHA));
             usados.add(p.corpo().glifo);
-            s.append(simbolo(id, p.corpo().glifo, x(mostra, R_PLANETA), y(mostra, R_PLANETA), 40, TINTA, null));
+            s.append(simbolo(id, p.corpo().glifo, x(mostra, R_PLANETA), y(mostra, R_PLANETA), TAM, TINTA, null));
             // o grau em cima e os minutos embaixo, sempre na vertical: lado a lado, os de um corpo
             // encostavam nos do vizinho
             double gx = x(mostra, R_GRAU), gy = y(mostra, R_GRAU);
-            s.append(texto(gx, gy - 9, (int) Math.floor(p.grauNoSigno()) + "°", 19, TINTA, 600));
+            s.append(texto(gx, gy - 9, (int) Math.floor(p.grauNoSigno()) + "°", duplo ? 16 : 19, TINTA, 600));
             String min = String.format("%02d'", (int) Math.floor((p.grauNoSigno() % 1) * 60 + 1e-9));
-            s.append(texto(gx, gy + 10, min + (p.retrogrado() ? " ℞" : ""), 14, OURO_ESCURO, 600));
+            s.append(texto(gx, gy + 9, min + (p.retrogrado() ? " ℞" : ""), duplo ? 12 : 14, OURO_ESCURO, 600));
             s.append("</g>");
         }
 

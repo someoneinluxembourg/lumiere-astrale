@@ -1292,3 +1292,48 @@ svg {
     font-size: 10.5pt;
   }
 }
+
+/* ---- transitos, revolucao solar e sinastria ---- */
+.introducao {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  color: var(--tinta-suave);
+}
+.introducao p {
+  margin: 0;
+}
+.trocar-ano {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+}
+.trocar-ano .campos {
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto;
+  align-items: end;
+}
+.introducao + .mapa-topo,
+.trocar-ano + .mapa-topo,
+.formulario.cartao {
+  margin-top: 1.5rem;
+}
+.formulario.cartao {
+  padding: 1.5rem;
+}
+.mais form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.mais form .botao {
+  margin-top: auto;
+}
+@media (max-width: 640px) {
+  .trocar-ano .campos {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .trocar-ano,
+  .mais {
+    display: none;
+  }
+}

@@ -25,6 +25,11 @@ import org.springframework.web.bind.annotation.RestController;
  * <pre>
  * POST /api/v1/mapa      {"data":"1987-03-14","hora":"14:30","cidadeId":3390760,"casas":"P","textos":true}
  * POST /api/v1/mapa.svg  (o mesmo corpo)
+ * POST /api/v1/mapa.pdf  (o mesmo corpo)
+ * POST /api/v1/transitos      o nascimento + "momento" (padrao agora), "de" e "ate" (padrao 12 meses)
+ * POST /api/v1/revolucao      o nascimento + "ano" (padrao o em vigor) e "onde" {"cidadeId":...}
+ * POST /api/v1/sinastria      {"a": {nascimento}, "b": {nascimento}, "textos": true}
+ *      (cada um tambem em .svg e .pdf)
  * GET  /api/v1/cidades?q=recife
  * </pre>
  */
@@ -37,8 +42,15 @@ public class ApiController {
     private final Roda roda;
     private final Leitura leitura;
     private final Textos textos;
+    private final Ciclos ciclos;
+    private final LeituraDosCiclos leituraDosCiclos;
+    private final Papel papel;
 
-    public ApiController(Calculador calculador, Cidades cidades, Roda roda, Leitura leitura, Textos textos) {
+    public ApiController(Calculador calculador, Cidades cidades, Roda roda, Leitura leitura, Textos textos, Ciclos ciclos,
+                         LeituraDosCiclos leituraDosCiclos, Papel papel) {
+        this.ciclos = ciclos;
+        this.leituraDosCiclos = leituraDosCiclos;
+        this.papel = papel;
         this.calculador = calculador;
         this.cidades = cidades;
         this.roda = roda;
@@ -56,6 +68,56 @@ public class ApiController {
     @PostMapping(value = "/mapa.svg", produces = "image/svg+xml")
     String svg(@RequestBody PedidoForm form) {
         return roda.svg(calculador.calcular(form.paraPedido(cidades)), "r");
+    }
+
+    @PostMapping(value = "/mapa.pdf", produces = "application/pdf")
+    byte[] pdf(@RequestBody PedidoForm form) {
+        return papel.mapa(calculador.calcular(form.paraPedido(cidades)));
+    }
+
+    @PostMapping(value = "/transitos", produces = "application/json")
+    Map<String, Object> transitos(@RequestBody CiclosForms.TransitosForm f) {
+        return CiclosJson.transitos(ciclos.transitos(f), leitura, leituraDosCiclos, textos, f.isTextos());
+    }
+
+    @PostMapping(value = "/transitos.svg", produces = "image/svg+xml")
+    String transitosSvg(@RequestBody CiclosForms.TransitosForm f) {
+        return ciclos.svg(ciclos.transitos(f), "t");
+    }
+
+    @PostMapping(value = "/transitos.pdf", produces = "application/pdf")
+    byte[] transitosPdf(@RequestBody CiclosForms.TransitosForm f) {
+        return papel.transitos(ciclos.transitos(f));
+    }
+
+    @PostMapping(value = "/revolucao", produces = "application/json")
+    Map<String, Object> revolucao(@RequestBody CiclosForms.RevolucaoForm f) {
+        return CiclosJson.revolucao(ciclos.revolucao(f), leitura, leituraDosCiclos, textos, f.isTextos());
+    }
+
+    @PostMapping(value = "/revolucao.svg", produces = "image/svg+xml")
+    String revolucaoSvg(@RequestBody CiclosForms.RevolucaoForm f) {
+        return ciclos.svg(ciclos.revolucao(f), "v");
+    }
+
+    @PostMapping(value = "/revolucao.pdf", produces = "application/pdf")
+    byte[] revolucaoPdf(@RequestBody CiclosForms.RevolucaoForm f) {
+        return papel.revolucao(ciclos.revolucao(f));
+    }
+
+    @PostMapping(value = "/sinastria", produces = "application/json")
+    Map<String, Object> sinastria(@RequestBody CiclosForms.SinastriaForm f) {
+        return CiclosJson.sinastria(ciclos.sinastria(f), leitura, leituraDosCiclos, textos, f.isTextos());
+    }
+
+    @PostMapping(value = "/sinastria.svg", produces = "image/svg+xml")
+    String sinastriaSvg(@RequestBody CiclosForms.SinastriaForm f) {
+        return ciclos.svg(ciclos.sinastria(f), "s");
+    }
+
+    @PostMapping(value = "/sinastria.pdf", produces = "application/pdf")
+    byte[] sinastriaPdf(@RequestBody CiclosForms.SinastriaForm f) {
+        return papel.sinastria(ciclos.sinastria(f));
     }
 
     @GetMapping(value = "/cidades", produces = "application/json")

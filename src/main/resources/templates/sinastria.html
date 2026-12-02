@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos :: cabeca(titulo='Sinastria', descricao=null, indexar=false)}"></head>
+
+<body>
+  <svg th:replace="~{fragmentos :: estrela}"></svg>
+  <th:block th:if="${simbolos}" th:utext="${simbolos}"></th:block>
+  <header th:replace="~{fragmentos :: cabecalho(pagina='mapa')}"></header>
+
+  <main>
+    <section class="faixa veludo">
+      <div class="miolo">
+        <p class="sobrelinha">Sinastria</p>
+        <h1 th:text="${r != null ? nomeA + ' e ' + nomeB : 'Com quem você quer comparar?'}">Sinastria</h1>
+        <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+      </div>
+    </section>
+
+    <div class="miolo">
+      <div class="cartao introducao" th:utext="${introducao}"></div>
+
+      <!-- sem a segunda pessoa: o formulario dela -->
+      <form th:if="${r == null}" id="formulario" class="formulario cartao" method="post" action="/sinastria" autocomplete="off">
+        <th:block th:replace="~{fragmentos :: nascimento(${form.a}, 'a.')}"></th:block>
+        <div class="alerta" th:if="${erro}" th:text="${erro}" role="alert"></div>
+        <div class="campos">
+          <div class="campo inteiro">
+            <label for="nome">Nome</label>
+            <input id="nome" name="b.nome" th:value="${form.b.nome}" maxlength="80" placeholder="Opcional">
+          </div>
+          <div class="campo">
+            <label for="data">Data de nascimento</label>
+            <input id="data" name="b.data" type="date" th:value="${form.b.data}" min="1800-01-01" max="2399-12-31" required>
+          </div>
+          <div class="campo">
+            <label for="hora">Hora</label>
+            <input id="hora" name="b.hora" type="time" th:value="${form.b.hora}">
+            <label class="marcar"><input type="checkbox" id="semHora" name="b.semHora" value="true" th:checked="${form.b.semHora}"> Não sei a hora</label>
+          </div>
+          <div class="campo inteiro">
+            <label for="cidade">Cidade de nascimento</label>
+            <input id="cidade" name="b.cidade" th:value="${form.b.cidade}" placeholder="Recife, Lisboa, Luxembourg..."
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugestoes" required>
+            <input type="hidden" id="cidadeId" name="b.cidadeId" th:value="${form.b.cidadeId}">
+            <ul id="sugestoes" class="sugestoes" role="listbox" hidden></ul>
+          </div>
+          <input type="hidden" name="b.casas" th:value="${form.a.casas}">
+          <input type="hidden" name="b.zodiaco" th:value="${form.a.zodiaco}">
+          <div class="enviar">
+            <button type="submit" class="botao botao-casa">Comparar</button>
+          </div>
+        </div>
+      </form>
+
+      <th:block th:if="${r != null}">
+        <div class="mapa-topo">
+          <figure class="cartao cartao-da-roda" style="margin:0">
+            <div th:utext="${roda}"></div>
+            <figcaption class="legenda">
+              <span th:text="${'dentro: ' + nomeA}"></span>
+              <span th:text="${'fora: ' + nomeB}"></span>
+            </figcaption>
+          </figure>
+          <div class="cartao cartao-com-titulo">
+            <h3>Aspectos entre os dois</h3>
+            <table class="tabela">
+              <tbody>
+                <tr th:each="c : ${r.aspectos()}">
+                  <td th:text="${c.a().nome + ' ' + #strings.toLowerCase(c.tipo().nome) + ' ' + c.b().nome}"></td>
+                  <td class="num" th:text="${c.orbeTexto()}"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <section class="secao">
+          <div class="cabeca-da-secao">
+            <h2>A leitura</h2>
+            <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+          </div>
+          <div class="leituras">
+            <article class="cartao leitura-item" th:each="h : ${leituras}">
+              <div class="texto" th:utext="${h}"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="secao" th:if="${!casasAB.isEmpty() or !casasBA.isEmpty()}">
+          <div class="cabeca-da-secao">
+            <h2>Nas casas um do outro</h2>
+            <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+          </div>
+          <div class="duas">
+            <div class="cartao" th:if="${!casasAB.isEmpty()}"><div class="texto" th:each="h : ${casasAB}" th:utext="${h}"></div></div>
+            <div class="cartao" th:if="${!casasBA.isEmpty()}"><div class="texto" th:each="h : ${casasBA}" th:utext="${h}"></div></div>
+          </div>
+        </section>
+
+        <div class="acoes">
+          <form method="post" action="/sinastria.pdf" style="display:inline">
+            <th:block th:replace="~{fragmentos :: nascimento(${form.a}, 'a.')}"></th:block>
+            <th:block th:replace="~{fragmentos :: nascimento(${form.b}, 'b.')}"></th:block>
+            <button type="submit" class="botao botao-linha">Baixar em PDF</button>
+          </form>
+          <form method="post" action="/mapa" style="display:inline">
+            <th:block th:replace="~{fragmentos :: nascimento(${form.a}, '')}"></th:block>
+            <button type="submit" class="botao botao-linha">Voltar ao mapa</button>
+          </form>
+        </div>
+      </th:block>
+    </div>
+  </main>
+
+  <footer th:replace="~{fragmentos :: rodape}"></footer>
+  <script src="/js/astrale.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragmentos :: cabeca(titulo=${'Trânsitos · ' + ap.titulo()}, descricao=null, indexar=false)}"></head>
+
+<body>
+  <svg th:replace="~{fragmentos :: estrela}"></svg>
+  <th:block th:utext="${simbolos}"></th:block>
+  <header th:replace="~{fragmentos :: cabecalho(pagina='mapa')}"></header>
+
+  <main>
+    <section class="faixa veludo">
+      <div class="miolo">
+        <p class="sobrelinha">Trânsitos</p>
+        <h1 th:text="${ap.titulo()}">O seu mapa</h1>
+        <p class="detalhes">
+          <span th:text="${'Nascimento: ' + ap.data()}"></span>
+          <span th:text="${'Céu de ' + momento}"></span>
+        </p>
+        <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+      </div>
+    </section>
+
+    <div class="miolo">
+      <div class="cartao introducao" th:utext="${introducao}"></div>
+      <form method="post" action="/transitos" class="cartao trocar-ano">
+        <th:block th:replace="~{fragmentos :: nascimento(${form}, '')}"></th:block>
+        <div class="campos">
+          <div class="campo">
+            <label for="momento">Céu de</label>
+            <input id="momento" name="momento" type="datetime-local" th:value="${momentoCampo}">
+          </div>
+          <div class="campo"><button type="submit" class="botao botao-linha">Recalcular</button></div>
+        </div>
+      </form>
+
+      <div class="mapa-topo">
+        <figure class="cartao cartao-da-roda" style="margin:0">
+          <div th:utext="${roda}"></div>
+          <figcaption class="legenda">
+            <span>dentro: o nascimento</span>
+            <span>fora: o céu do momento</span>
+          </figcaption>
+        </figure>
+        <div class="cartao cartao-com-titulo">
+          <h3>O céu do momento</h3>
+          <table class="tabela">
+            <thead>
+              <tr><th></th><th>Signo</th><th class="num">Grau</th><th th:if="${r.natal().casas() != null}">Casa natal</th></tr>
+            </thead>
+            <tbody>
+              <tr th:each="p : ${r.posicoes()}">
+                <td><span class="corpo-nome">
+                    <svg class="glifo" aria-hidden="true"><use th:href="|#s-${p.corpo().glifoId()}|" /></svg>
+                    <span th:text="${p.corpo().nome}"></span></span></td>
+                <td><span class="signo">
+                    <svg class="glifo" aria-hidden="true"><use th:href="|#s-${p.signo().glifoId()}|" /></svg>
+                    <span th:text="${p.signo().nome}"></span></span></td>
+                <td class="num"><span th:text="${p.grau()}"></span><span class="retro" th:if="${p.retrogrado()}" title="Retrógrado">R</span></td>
+                <td th:if="${r.natal().casas() != null}" class="num" th:text="${p.casa()}"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <section class="secao" th:if="${!r.aspectos().isEmpty()}">
+        <div class="cabeca-da-secao">
+          <h2>Trânsitos em curso</h2>
+          <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+        </div>
+        <div class="leituras">
+          <article class="cartao leitura-item" th:each="t, i : ${r.aspectos()}">
+            <span class="selo"><svg class="glifo"><use th:href="|#s-${t.transito().corpo().glifoId()}|" /></svg></span>
+            <span class="grau" th:text="${'orbe ' + t.orbeTexto() + (t.aplicativo() ? ' · formando' : ' · desfazendo')}"></span>
+            <div class="texto" th:utext="${leituras[i.index]}"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="secao" th:if="${!r.periodo().isEmpty()}">
+        <div class="cabeca-da-secao">
+          <h2>Os grandes trânsitos do período</h2>
+          <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#estrela" /></svg><span></span></div>
+        </div>
+        <div class="cartao">
+          <table class="tabela">
+            <thead><tr><th>Data</th><th>Trânsito</th></tr></thead>
+            <tbody>
+              <tr th:each="e : ${r.periodo()}">
+                <td class="num" th:text="${#temporals.format(e.data(), 'dd/MM/yyyy')}"></td>
+                <td th:text="${e.transito().nome + (e.retrogrado() ? ' (R) ' : ' ') + #strings.toLowerCase(e.tipo().nome) + ' ' + e.natal().nome}"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="acoes">
+        <form method="post" action="/mapa" style="display:inline">
+          <th:block th:replace="~{fragmentos :: nascimento(${form}, '')}"></th:block>
+          <button type="submit" class="botao botao-linha">Voltar ao mapa</button>
+        </form>
+        <form method="post" action="/transitos.pdf" style="display:inline">
+          <th:block th:replace="~{fragmentos :: nascimento(${form}, '')}"></th:block>
+          <input type="hidden" name="momento" th:value="${momentoCampo}">
+          <button type="submit" class="botao botao-linha">Baixar em PDF</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer th:replace="~{fragmentos :: rodape}"></footer>
+  <script src="/js/astrale.js" defer></script>
+</body>
+
+</html>
