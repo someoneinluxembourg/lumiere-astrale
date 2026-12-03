@@ -1337,3 +1337,42 @@ svg {
     display: none;
   }
 }
+
+/* ---- a volta para a casa, no alto de todas as paginas ---- */
+.cabecalho .volta {
+  border-bottom: 1px solid color-mix(in srgb, var(--ouro-400) 20%, transparent);
+  background: color-mix(in srgb, black 25%, transparent);
+}
+.cabecalho .volta .miolo {
+  display: block;
+  min-height: 0;
+  padding-block: 0.45rem;
+}
+.volta a {
+  color: var(--ouro-300);
+  font-family: var(--titulo);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.volta a:hover {
+  color: white;
+}
+
+@media (max-width: 40rem) {
+  .volta a {
+    font-size: 0.72rem;
+  }
+}
+
+/* sem espaco para o nome e o menu na mesma linha, o menu desce */
+.cabecalho > .miolo {
+  flex-wrap: wrap;
+  row-gap: 0.1rem;
+}
+@media (max-width: 40rem) {
+  .cabecalho > .miolo {
+    padding-block: 0.5rem;
+  }
+}

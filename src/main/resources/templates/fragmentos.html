@@ -31,6 +31,7 @@
   </svg>
 
   <header th:fragment="cabecalho(pagina)" class="cabecalho veludo">
+    <div class="volta"><div class="miolo"><a th:href="${txt.texto('site.rodape.link')}" th:text="${'← ' + txt.texto('site.volta.texto')}">← Voltar à Lumière de la Liberté</a></div></div>
     <div class="miolo">
       <a href="/" class="marca">
         <svg aria-hidden="true"><use href="#estrela" /></svg>

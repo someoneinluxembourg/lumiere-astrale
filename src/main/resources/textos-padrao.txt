@@ -56,6 +56,8 @@ O Lumière Astrale também responde por API: os mesmos cálculos do site, em JSO
 Por enquanto, o acesso é reservado aos sistemas da Lumière de la Liberté. Se você tem interesse em usar a API, entre em contato.
 @ site.api.contato | Site | API: contato (e-mail ou endereço) | curto
 
+@ site.volta.texto | Site | Menu: voltar à casa | curto
+Voltar à Lumière de la Liberté
 @ site.rodape.texto | Site | Rodapé: texto | curto
 Um projeto da Lumière de la Liberté
 @ site.rodape.link | Site | Rodapé: endereço da casa | curto
