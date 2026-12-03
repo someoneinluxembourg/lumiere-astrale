@@ -6,7 +6,9 @@
 FROM debian:bookworm-slim AS swisseph
 ARG SWISSEPH_COMMIT=6cf69dd97018c810f7bcc0f130cc87ea55ac836f
 RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev make git ca-certificates && rm -rf /var/lib/apt/lists/*
-RUN git clone https://github.com/aloistr/swisseph.git /src && cd /src && git checkout ${SWISSEPH_COMMIT} \
+# so' o commit fixado, sem o historico inteiro (que e' grande)
+RUN git init -q /src && cd /src && git remote add origin https://github.com/aloistr/swisseph.git \
+ && git fetch -q --depth 1 origin ${SWISSEPH_COMMIT} && git checkout -q FETCH_HEAD \
  && make -s libswe.so \
  && mkdir -p /out/ephe && cp libswe.so LICENSE /out/ \
  && cp ephe/sepl_18.se1 ephe/semo_18.se1 ephe/seas_18.se1 /out/ephe/
