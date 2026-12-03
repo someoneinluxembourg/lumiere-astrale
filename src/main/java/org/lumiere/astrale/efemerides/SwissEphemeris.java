@@ -30,7 +30,7 @@ public final class SwissEphemeris {
             URANO = 7, NETUNO = 8, PLUTAO = 9, NODO_MEDIO = 10, NODO_VERDADEIRO = 11, LILITH_MEDIA = 12, QUIRON = 15;
 
     static final int SEFLG_SWIEPH = 2, SEFLG_SPEED = 256, SEFLG_SIDEREAL = 64 * 1024;
-    static final int SE_SIDM_LAHIRI = 1, SE_GREG_CAL = 1;
+    static final int SE_SIDM_LAHIRI = 1, SE_GREG_CAL = 1, SE_CALC_RISE = 1, SE_CALC_SET = 2;
 
     /** O que a biblioteca devolve para um corpo. */
     public record Posicao(double longitude, double latitude, double distancia, double velocidade, int flags) {
@@ -49,7 +49,7 @@ public final class SwissEphemeris {
     private final ThreadLocal<Boolean> preparada = ThreadLocal.withInitial(() -> false);
     private final String caminho;
     private volatile boolean avisouMoshier;
-    private final MethodHandle setEphePath, julday, calcUt, housesEx, setSidMode, version;
+    private final MethodHandle setEphePath, julday, calcUt, housesEx, setSidMode, version, riseTrans;
     private final String versao;
 
     public SwissEphemeris(Path biblioteca, Path efemerides) {
@@ -68,6 +68,8 @@ public final class SwissEphemeris {
         setSidMode = linker.downcallHandle(lib.findOrThrow("swe_set_sid_mode"),
                 FunctionDescriptor.ofVoid(JAVA_INT, JAVA_DOUBLE, JAVA_DOUBLE));
         version = linker.downcallHandle(lib.findOrThrow("swe_version"), FunctionDescriptor.of(ADDRESS, ADDRESS));
+        riseTrans = linker.downcallHandle(lib.findOrThrow("swe_rise_trans"), FunctionDescriptor.of(JAVA_INT, JAVA_DOUBLE, JAVA_INT,
+                ADDRESS, JAVA_INT, JAVA_INT, ADDRESS, JAVA_DOUBLE, JAVA_DOUBLE, ADDRESS, ADDRESS));
 
         caminho = efemerides.toAbsolutePath().toString();
         try (Arena a = Arena.ofConfined()) {
@@ -147,6 +149,38 @@ public final class SwissEphemeris {
             }
             return new Casas(c, ascmc.getAtIndex(JAVA_DOUBLE, 0), ascmc.getAtIndex(JAVA_DOUBLE, 1),
                     ascmc.getAtIndex(JAVA_DOUBLE, 3), r >= 0);
+        } catch (Throwable t) {
+            throw new IllegalStateException(t);
+        } finally {
+            vez.unlock();
+        }
+    }
+
+    /**
+     * O proximo nascer ({@code nascer}) ou por de um corpo depois de {@code jdUt}, com a borda de cima e a
+     * refracao, como se ve' no horizonte. Nulo quando o corpo nao nasce ou nao se poe (perto dos polos).
+     */
+    public Double nascerOuPor(double jdUt, int corpo, double latitude, double longitude, boolean nascer) {
+        vez.lock();
+        try (Arena a = Arena.ofConfined()) {
+            prepararThread(a);
+            MemorySegment geo = a.allocate(JAVA_DOUBLE, 3);
+            geo.setAtIndex(JAVA_DOUBLE, 0, longitude);
+            geo.setAtIndex(JAVA_DOUBLE, 1, latitude);
+            geo.setAtIndex(JAVA_DOUBLE, 2, 0);
+            MemorySegment ret = a.allocate(JAVA_DOUBLE, 10);
+            MemorySegment erro = a.allocate(256);
+            int r = (int) riseTrans.invokeExact(jdUt, corpo, MemorySegment.NULL, SEFLG_SWIEPH, nascer ? SE_CALC_RISE : SE_CALC_SET, geo,
+                    0.0, 0.0, ret, erro);
+            if (r == -2) {
+                return null;
+            }
+            if (r < 0) {
+                throw new ErroDeCalculo(erro.getString(0));
+            }
+            return ret.getAtIndex(JAVA_DOUBLE, 0);
+        } catch (ErroDeCalculo e) {
+            throw e;
         } catch (Throwable t) {
             throw new IllegalStateException(t);
         } finally {

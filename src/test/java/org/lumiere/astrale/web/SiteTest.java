@@ -236,4 +236,20 @@ class SiteTest {
                 .andExpect(content().string(containsString("Mais do seu céu")))
                 .andExpect(content().string(containsString("action=\"/sinastria\"")));
     }
+
+    @Test
+    void oAlmanaquePelaApi() throws Exception {
+        String chave = chaves.criar("Almanaque");
+        mvc.perform(post("/api/v1/almanaque").header("Authorization", "Bearer " + chave).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"data\":\"2026-12-03\",\"cidadeId\":3390760}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.regenteDoDia.chave").value("jupiter"))
+                .andExpect(jsonPath("$.horas.length()").value(24))
+                .andExpect(jsonPath("$.sol.nascer").exists())
+                .andExpect(jsonPath("$.lua.fase.nome").exists())
+                .andExpect(jsonPath("$.fasesDoMes.length()").value(org.hamcrest.Matchers.greaterThanOrEqualTo(4)));
+        mvc.perform(post("/api/v1/almanaque").header("Authorization", "Bearer " + chave).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"data\":\"2026-12-03\"}"))
+                .andExpect(status().isUnprocessableEntity());
+    }
 }

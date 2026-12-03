@@ -29,6 +29,8 @@ import org.springframework.web.bind.annotation.RestController;
  * POST /api/v1/transitos      o nascimento + "momento" (padrao agora), "de" e "ate" (padrao 12 meses)
  * POST /api/v1/revolucao      o nascimento + "ano" (padrao o em vigor) e "onde" {"cidadeId":...}
  * POST /api/v1/sinastria      {"a": {nascimento}, "b": {nascimento}, "textos": true}
+ * POST /api/v1/almanaque      {"data":"2026-12-03","cidadeId":2960316} (ou latitude, longitude e fuso): o Sol, as horas
+ *                             planetarias, a Lua (fase, signo, mudancas, fora de curso), as fases do mes e os planetas
  *      (cada um tambem em .svg e .pdf)
  * GET  /api/v1/cidades?q=recife
  * </pre>
@@ -45,9 +47,11 @@ public class ApiController {
     private final Ciclos ciclos;
     private final LeituraDosCiclos leituraDosCiclos;
     private final Papel papel;
+    private final org.lumiere.astrale.mapa.Almanaque almanaque;
 
     public ApiController(Calculador calculador, Cidades cidades, Roda roda, Leitura leitura, Textos textos, Ciclos ciclos,
-                         LeituraDosCiclos leituraDosCiclos, Papel papel) {
+                         LeituraDosCiclos leituraDosCiclos, Papel papel, org.lumiere.astrale.mapa.Almanaque almanaque) {
+        this.almanaque = almanaque;
         this.ciclos = ciclos;
         this.leituraDosCiclos = leituraDosCiclos;
         this.papel = papel;
@@ -118,6 +122,11 @@ public class ApiController {
     @PostMapping(value = "/sinastria.pdf", produces = "application/pdf")
     byte[] sinastriaPdf(@RequestBody CiclosForms.SinastriaForm f) {
         return papel.sinastria(ciclos.sinastria(f));
+    }
+
+    @PostMapping(value = "/almanaque", produces = "application/json")
+    Map<String, Object> almanaque(@RequestBody AlmanaqueForm f) {
+        return AlmanaqueJson.de(almanaque.calcular(f.dia(), f.local(cidades), "sideral".equalsIgnoreCase(f.getZodiaco())));
     }
 
     @GetMapping(value = "/cidades", produces = "application/json")

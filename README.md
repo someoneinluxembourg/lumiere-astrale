@@ -32,6 +32,9 @@ POST /api/v1/transitos  o nascimento + "momento" ("2026-12-02T10:00" no fuso do 
 POST /api/v1/revolucao  o nascimento + "ano" (padrão o que está valendo) e "onde": {"cidadeId": …} (padrão o lugar do nascimento)
 POST /api/v1/sinastria  { "a": { nascimento }, "b": { nascimento }, "textos": true }
                         cada um também em .svg (a roda; dupla nos trânsitos e na sinastria) e .pdf
+POST /api/v1/almanaque  { "data": "2026-12-03", "cidadeId": 2960316 }  (ou latitude, longitude e fuso)
+                        o nascer e o pôr do Sol, as 24 horas planetárias, a Lua (fase, iluminação, signo,
+                        mudanças de signo e Lua fora de curso), as fases do mês e os planetas do dia
 ```
 
 No lugar de `cidadeId`, pode ir `latitude`, `longitude` e `fuso` (`America/Recife` ou `-03:00`). Sem a hora, `"semHora": true`.
